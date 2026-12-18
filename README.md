@@ -52,10 +52,10 @@ We would also track three secondary metrics:
 ## How we built it
 
 - **Next.js 16** (App Router, TypeScript, Tailwind CSS 4) and **Recharts** for the dashboard.
-- **Claude (`claude-opus-5-5`) vision** through the Anthropic TypeScript SDK, with:
-  - structured outputs validated by a Zod schema
-  - server-side refusal fallbacks
-  - an India-specific rules card in the system prompt
+- **A vision model from either provider**, behind one interface ([`src/lib/analyze.ts`](src/lib/analyze.ts)). Both return the same JSON, validated by a Zod schema, and use the same India-specific rules card in the system prompt.
+  - **Gemini** (`gemini-helium` by default) through Google's `@google/genai` SDK. It returns normalised `box_2d` boxes, which we convert to pixels.
+  - **Claude** (`claude-opus-5-5`) through the Anthropic SDK. It returns pixel boxes and uses structured outputs and server-side refusal fallbacks.
+  - Scoring never depends on which model ran.
 - **Storage:** a small file-backed store (`data/scans.json` plus the photos), enough for a society pilot and isolated in [`src/lib/store.ts`](src/lib/store.ts) so it can be swapped for Postgres.
 - **Tests:** unit tests for the scoring rules (`npm test`).
 
@@ -63,15 +63,20 @@ We would also track three secondary metrics:
 
 ```bash
 npm install
-export ANTHROPIC_API_KEY=...        # needed for scanning only
+# needed for scanning only: put ONE of these in .env.local
+# GEMINI_API_KEY=...       free tier from Google AI Studio (aistudio.google.com)
+# ANTHROPIC_API_KEY=...
 npm run seed                         # optional: 6 weeks of clearly labelled sample data for the dashboard
 npm run dev                          # http://localhost:3000
 ```
 
 Optional settings:
-- `BINCHECK_MODEL` (default `claude-opus-5-5`)
+- `BINCHECK_PROVIDER` (`gemini` or `anthropic`; default: whichever key is set, Gemini first)
+- `BINCHECK_MODEL` (default `gemini-helium` or `claude-opus-5-5`)
 - `BINCHECK_EFFORT` (`low`, `medium` or `high`; default `medium`)
 - `BINCHECK_DATA_DIR` (default `./data`)
+
+On Gemini's free tier, Google may use prompts and responses to improve its products. For a real pilot, use a paid key: Gemini prepaid credits can be bought with UPI in India.
 
 Sample data is marked `demo: true`. The dashboard labels it as sample data, and scans from the scanner appear alongside it.
 

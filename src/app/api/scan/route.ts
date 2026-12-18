@@ -1,4 +1,4 @@
-import { analyzeBin, AnalysisError, hasCredentials } from "@/lib/analyze";
+import { analyzeBin, AnalysisError, hasCredentials, modelName } from "@/lib/analyze";
 import { scoreItems, STREAMS, type Stream } from "@/lib/rules";
 import { addScan, newId, type ScanRecord } from "@/lib/store";
 
@@ -9,7 +9,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
 export async function POST(request: Request) {
   if (!hasCredentials()) {
     return Response.json(
-      { error: "Scanning is off: set ANTHROPIC_API_KEY on the server. The dashboard still works with demo data." },
+      { error: "Scanning is off: set GEMINI_API_KEY (or ANTHROPIC_API_KEY) on the server. The dashboard still works with sample data." },
       { status: 503 },
     );
   }
@@ -52,6 +52,7 @@ export async function POST(request: Request) {
       score,
       summary_en: analysis.summary_en,
       summary_hi: analysis.summary_hi,
+      model: modelName(),
     };
     await addScan(record, bytes);
     return Response.json(record);

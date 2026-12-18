@@ -17,6 +17,7 @@ export interface ScanRecord {
   score: Score;
   summary_en: string;
   summary_hi: string;
+  model?: string; // which vision model produced the result
   demo?: boolean; // seeded sample data, shown with a label in the UI
 }
 
