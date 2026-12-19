@@ -66,6 +66,31 @@ function ThemeToggle() {
   );
 }
 
+function SignOut() {
+  const { t } = useLang();
+  const [signedIn, setSignedIn] = useState(false);
+  const path = usePathname();
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read the sign-in marker cookie
+    setSignedIn(/(?:^|;\s*)bincheck_signed_in=1/.test(document.cookie));
+  }, [path]);
+  if (!signedIn) return null;
+  return (
+    <form method="post" action="/api/auth/logout">
+      <button
+        type="submit"
+        className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-foreground"
+        aria-label={t("Sign out")}
+        title={t("Sign out")}
+      >
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10" />
+        </svg>
+      </button>
+    </form>
+  );
+}
+
 export function Nav() {
   const path = usePathname();
   const { lang, setLang, t } = useLang();
@@ -134,6 +159,7 @@ export function Nav() {
               </svg>
             </label>
             <ThemeToggle />
+            <SignOut />
           </div>
         </div>
       </header>
