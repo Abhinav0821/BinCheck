@@ -1,0 +1,9 @@
+# Never upload local data, keys or third-party photos to a deployment.
+/data
+.env*
+.next
+node_modules
+*.pem
+*.pt
+hf-cache/
+torch-cache/

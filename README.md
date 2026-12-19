@@ -37,6 +37,7 @@ Optional configuration:
 | `BINCHECK_MODEL` | Override default `gemini-helium` or `claude-opus-5-5` |
 | `BINCHECK_EFFORT` | `low`, `medium` or `high`; defaults to medium |
 | `BINCHECK_DATA_DIR` | Writable persistent data directory, default `./data` |
+| `BLOB_READ_WRITE_TOKEN` | Set automatically when a Vercel Blob store is connected. On Vercel, inspections and photos are then kept in that private store (see Deploying) |
 | `BINCHECK_ACCESS_PIN` | Required in production for collector pages and APIs. HTTP Basic username `collector`; use a strong password and HTTPS. Development offers optional authentication. |
 | `BINCHECK_INPUT_USD_PER_MILLION` | Actual provider input price in USD per million tokens |
 | `BINCHECK_OUTPUT_USD_PER_MILLION` | Actual provider output price in USD per million tokens |
@@ -50,7 +51,21 @@ npm run build
 npm start
 ```
 
-Open BinCheck once online at localhost or over HTTPS to cache the app shell. Capture jobs are stored in IndexedDB and processed up to three at a time while an authorized collector page is open and connectivity is available. If the browser is closed during an upload, reopening the app resumes pending jobs. A failed API response remains in the queue for explicit retry. The backend deduplicates retried capture IDs. For a private pilot, use HTTPS. Production collector pages and APIs return an error until a collector password is configured. Resident feedback stays accessible through its private token. File storage is intended for a persistent, single-server pilot, not an ephemeral serverless filesystem or multiple server instances.
+Open BinCheck once online at localhost or over HTTPS to cache the app shell. Capture jobs are stored in IndexedDB and processed up to three at a time while an authorized collector page is open and connectivity is available. If the browser is closed during an upload, reopening the app resumes pending jobs. A failed API response remains in the queue for explicit retry. The backend deduplicates retried capture IDs. For a private pilot, use HTTPS. Production collector pages and APIs return an error until a collector password is configured. Resident feedback stays accessible through its private token. Local file storage is intended for a persistent, single-server pilot. Hosted on Vercel, the app uses a private Vercel Blob store instead (below).
+
+## Deploying (Vercel free plan)
+
+The sample society ships read-only with the app (`sample/scans.json.gz`). New and changed inspections and their photos are stored in a private Vercel Blob store, with conditional writes so concurrent server instances never overwrite each other. Without a connected store the deployment shows the sample and refuses uploads before any analysis call is made.
+
+```bash
+npx vercel login
+npx vercel link
+npx vercel blob create-store bincheck --access private --region bom1 --yes
+npx vercel env add GEMINI_API_KEY production        # and BINCHECK_ACCESS_PIN
+npx vercel deploy --prod
+```
+
+Server functions run in Mumbai (`vercel.json`). Use HTTPS links only and share the collector password with reviewers separately.
 
 ## Collector workflow
 

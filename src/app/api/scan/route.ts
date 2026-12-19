@@ -6,7 +6,7 @@ import {
   modelName,
 } from "@/lib/analyze";
 import { scoreItems, STREAMS, type Stream } from "@/lib/rules";
-import { addScan, getCapture, newId, type ScanRecord } from "@/lib/store";
+import { addScan, getCapture, newId, storageWritable, type ScanRecord } from "@/lib/store";
 import { ANALYSIS_EDGE, measure, signature } from "@/lib/quality";
 
 export const maxDuration = 120;
@@ -26,6 +26,9 @@ export async function POST(request: Request) {
     );
   }
 
+  // Never spend an analysis call on a result that cannot be saved.
+  if (!storageWritable())
+    return Response.json({ error: "Storage is not connected on this deployment yet." }, { status: 503 });
   const form = await request.formData().catch(() => null);
   if (!form) return Response.json({ error: "Invalid photo upload." }, { status: 400 });
   const captureId = String(form.get("captureId") ?? "");
