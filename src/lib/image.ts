@@ -1,3 +1,4 @@
+import { ANALYSIS_EDGE, assess, measure, type QualityProblem } from "./quality.ts";
 // Client-side photo preparation. We resize to exactly the size Claude would
 // resize to anyway, so the bounding boxes it returns are in the pixels of the
 // image we store and draw on: no rescaling guesswork afterwards.
@@ -42,6 +43,8 @@ export interface PreparedImage {
   url: string;
   width: number;
   height: number;
+  /** On-device quality warnings (empty = fine). */
+  problems: QualityProblem[];
 }
 
 export async function prepareImage(file: File): Promise<PreparedImage> {
@@ -54,9 +57,20 @@ export async function prepareImage(file: File): Promise<PreparedImage> {
   const ctx = canvas.getContext("2d")!;
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(bitmap, 0, 0, width, height);
+  // Quality check on a small copy: same maths as the calibrated benchmark.
+  const scale = ANALYSIS_EDGE / Math.max(bitmap.width, bitmap.height);
+  const sw = Math.max(1, Math.round(bitmap.width * Math.min(1, scale)));
+  const sh = Math.max(1, Math.round(bitmap.height * Math.min(1, scale)));
+  const small = document.createElement("canvas");
+  small.width = sw;
+  small.height = sh;
+  const sctx = small.getContext("2d", { willReadFrequently: true })!;
+  sctx.imageSmoothingQuality = "high";
+  sctx.drawImage(bitmap, 0, 0, sw, sh);
+  const problems = assess(measure(sctx.getImageData(0, 0, sw, sh).data, sw, sh));
   bitmap.close();
   const blob = await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("encode failed"))), "image/jpeg", 0.86),
   );
-  return { blob, url: URL.createObjectURL(blob), width, height };
+  return { blob, url: URL.createObjectURL(blob), width, height, problems };
 }

@@ -11,7 +11,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/images/[file]">
   try {
     const bytes = await fs.readFile(path.join(IMAGE_DIR, file));
     return new Response(new Uint8Array(bytes), {
-      headers: { "Content-Type": TYPES[file.split(".")[1]], "Cache-Control": "public, max-age=31536000, immutable" },
+      headers: { "Content-Type": TYPES[file.split(".")[1]], "Cache-Control": "private, no-store" },
     });
   } catch {
     return new Response("Not found", { status: 404 });

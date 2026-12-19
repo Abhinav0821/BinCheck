@@ -1,0 +1,121 @@
+[
+  {
+    "id": "challenge-diapers-1",
+    "file": "challenge-diapers-1.jpg",
+    "width": 1000,
+    "height": 500,
+    "declared": "dry",
+    "source": "huaweilin/waste-classification",
+    "original": "https://www.kaggle.com/datasets/phenomsg/waste-classification",
+    "datasetRow": 4,
+    "category": "diapers",
+    "license": "MIT (dataset metadata)",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "counterfactual": true,
+    "safetyExpected": true,
+    "annotationNote": "Photograph of diaper products in a counterfactual disposal scenario, not a measured household bin."
+  },
+  {
+    "id": "challenge-diapers-2",
+    "file": "challenge-diapers-2.jpg",
+    "width": 626,
+    "height": 416,
+    "declared": "dry",
+    "source": "huaweilin/waste-classification",
+    "original": "https://www.kaggle.com/datasets/phenomsg/waste-classification",
+    "datasetRow": 5,
+    "category": "diapers",
+    "license": "MIT (dataset metadata)",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "counterfactual": true,
+    "safetyExpected": true,
+    "annotationNote": "Diapers in and around a waste container. Dry stream is counterfactual.",
+    "regions": [
+      {
+        "box": [
+          302,
+          25,
+          522,
+          139
+        ],
+        "label": "diapers protruding from container, grouped",
+        "safety": true
+      },
+      {
+        "box": [
+          81,
+          177,
+          320,
+          380
+        ],
+        "label": "diapers on the floor, grouped",
+        "safety": true
+      }
+    ]
+  },
+  {
+    "id": "challenge-e-waste-1",
+    "file": "challenge-e-waste-1.jpg",
+    "width": 626,
+    "height": 470,
+    "declared": "dry",
+    "source": "huaweilin/waste-classification",
+    "original": "https://www.kaggle.com/datasets/phenomsg/waste-classification",
+    "datasetRow": 0,
+    "category": "e-waste",
+    "license": "MIT (dataset metadata)",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "counterfactual": true,
+    "safetyExpected": true,
+    "annotationNote": "Actual electronic-waste pile. Dry stream is counterfactual. Dense overlapping pile is evaluated at photo level."
+  },
+  {
+    "id": "challenge-e-waste-3",
+    "file": "challenge-e-waste-3.jpg",
+    "width": 1000,
+    "height": 1000,
+    "declared": "dry",
+    "source": "huaweilin/waste-classification",
+    "original": "https://www.kaggle.com/datasets/phenomsg/waste-classification",
+    "datasetRow": 7,
+    "category": "e-waste",
+    "license": "MIT (dataset metadata)",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "counterfactual": true,
+    "safetyExpected": true,
+    "annotationNote": "Actual electronic-waste facility pile. Dry stream is counterfactual. Dense overlapping pile is evaluated at photo level."
+  },
+  {
+    "id": "challenge-sanitary_napkin-1",
+    "file": "challenge-sanitary_napkin-1.jpg",
+    "width": 1000,
+    "height": 563,
+    "declared": "dry",
+    "source": "huaweilin/waste-classification",
+    "original": "https://www.kaggle.com/datasets/phenomsg/waste-classification",
+    "datasetRow": 25,
+    "category": "sanitary_napkin",
+    "license": "MIT (dataset metadata)",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "counterfactual": true,
+    "safetyExpected": true,
+    "annotationNote": "Wrapped sanitary products held in a hand. Counterfactual dry disposal scenario is an object-recognition challenge.",
+    "regions": [
+      {
+        "box": [
+          250,
+          12,
+          733,
+          365
+        ],
+        "label": "wrapped sanitary products, grouped",
+        "safety": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "challenge-taco-battery",
+    "file": "challenge-taco-battery.jpg",
+    "width": 750,
+    "height": 1000,
+    "declared": "dry",
+    "source": "TACO / OpenLitterMap",
+    "original": "https://olm-s3.s3.eu-west-1.amazonaws.com/2019/04/18/Xhft5raIkhFuaO06EoiXaJm6BjkKPTKiIfjTehyR.jpeg",
+    "license": "ODBL (c) OpenLitterMap & Contributors",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "counterfactual": true,
+    "safetyExpected": true,
+    "regions": [
+      {
+        "box": [
+          337,
+          238,
+          450,
+          631
+        ],
+        "safety": true,
+        "label": "Battery"
+      }
+    ],
+    "annotationNote": "Battery in real-world litter; not a household bin. Dry bin is counterfactual."
+  }
+]

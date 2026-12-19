@@ -1,30 +1,55 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
+import { isLang, translate, type Lang } from "@/lib/i18n";
 
-type Lang = "en" | "hi";
-interface LangCtx {
-  lang: Lang;
-  setLang: (l: Lang) => void;
-  t: (en: string, hi: string) => string;
+/*
+ * The saved language lives in localStorage, which the server cannot see. Each
+ * component reads it through useSyncExternalStore with "en" as the server
+ * snapshot, so every part of the page hydrates against the English HTML the
+ * server sent — even parts inside Suspense boundaries that hydrate late — and
+ * switches to the saved language right after. (Reading it in one provider
+ * effect broke late-hydrating boundaries: they saw the new language mid-
+ * hydration and failed to match.)
+ */
+const KEY = "bincheck-lang";
+const listeners = new Set<() => void>();
+
+function readLang(): Lang {
+  const saved = localStorage.getItem(KEY);
+  return isLang(saved) ? saved : "en";
+}
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  const onStorage = (e: StorageEvent) => e.key === KEY && listener();
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+const serverLang = (): Lang => "en";
+
+function setLang(l: Lang) {
+  localStorage.setItem(KEY, l);
+  document.documentElement.lang = l;
+  listeners.forEach((fn) => fn());
 }
 
-const Ctx = createContext<LangCtx>({ lang: "en", setLang: () => {}, t: (en) => en });
+export function useLang() {
+  const lang = useSyncExternalStore(subscribe, readLang, serverLang);
+  const t = useCallback(
+    (en: string, hi?: string) => translate(lang, en, hi),
+    [lang],
+  );
+  return { lang, setLang, t };
+}
 
+/** Keeps <html lang> in step with the saved language. */
 export function LangProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+  const { lang } = useLang();
   useEffect(() => {
-    const saved = localStorage.getItem("bincheck-lang");
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once after hydration
-    if (saved === "hi" || saved === "en") setLangState(saved);
-  }, []);
-  const setLang = useCallback((l: Lang) => {
-    setLangState(l);
-    localStorage.setItem("bincheck-lang", l);
-    document.documentElement.lang = l;
-  }, []);
-  const t = useCallback((en: string, hi: string) => (lang === "hi" && hi ? hi : en), [lang]);
-  return <Ctx.Provider value={{ lang, setLang, t }}>{children}</Ctx.Provider>;
+    document.documentElement.lang = lang;
+  }, [lang]);
+  return children;
 }
-
-export const useLang = () => useContext(Ctx);

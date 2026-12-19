@@ -1,0 +1,463 @@
+{
+  "summary": {
+    "notes": 36,
+    "aiPassed": 36,
+    "fallback": 0,
+    "medianMs": 1978,
+    "p95Ms": 2855,
+    "avgInputTokens": 504,
+    "avgOutputTokens": 120
+  },
+  "rows": [
+    {
+      "id": "demo1",
+      "declared": "wet",
+      "items": [
+        "chips packet → Dry waste",
+        "milk pouch → Dry waste",
+        "chips packet → Dry waste",
+        "AA battery → Special care waste (safety)",
+        "plastic carry bag → Dry waste"
+      ],
+      "lang": "en",
+      "source": "ai",
+      "ms": 2125,
+      "text": "Hi, a few items were found in the wet waste bin. Please move the chips packet, milk pouch, and plastic carry bag to the dry waste bin. For the AA battery, please wrap it separately and hand it to the authorised collector."
+    },
+    {
+      "id": "demo1",
+      "declared": "wet",
+      "items": [
+        "chips packet → Dry waste",
+        "milk pouch → Dry waste",
+        "chips packet → Dry waste",
+        "AA battery → Special care waste (safety)",
+        "plastic carry bag → Dry waste"
+      ],
+      "lang": "hi",
+      "source": "ai",
+      "ms": 2315,
+      "text": "नमस्ते, आपके गीले कचरे के डिब्बे में चिप्स का पैकेट, दूध की थैली और प्लास्टिक कैरी बैग मिले, जिन्हें कृपया सूखे कचरे में डालें। साथ ही, AA बैटरी को अलग से लपेटकर रखें और अधिकृत कचरा संग्राहक को सुरक्षित तरीके से सौंप दें। आपके सहयोग के लिए धन्यवाद!"
+    },
+    {
+      "id": "demo1",
+      "declared": "wet",
+      "items": [
+        "chips packet → Dry waste",
+        "milk pouch → Dry waste",
+        "chips packet → Dry waste",
+        "AA battery → Special care waste (safety)",
+        "plastic carry bag → Dry waste"
+      ],
+      "lang": "ta",
+      "source": "ai",
+      "ms": 2385,
+      "text": "வணக்கம், ஈரக் குப்பைத் தொட்டியில் சில பொருட்கள் தவறாகப் போடப்பட்டுள்ளன. சிப்ஸ் பாக்கெட், பால் கவர், plastic கேரி பேக் ஆகியவற்றை உலர் குப்பையில் போடவும். AA பேட்டரியை தனியாகச் சுற்றி வைத்து, அங்கீகரிக்கப்பட்ட சேகரிப்பாளரிடம் பாதுகாப்பாக ஒப்படைக்கவும். நன்றி."
+    },
+    {
+      "id": "demo351",
+      "declared": "wet",
+      "items": [
+        "plastic carry bag → Dry waste",
+        "diaper → Sanitary waste (safety)"
+      ],
+      "lang": "en",
+      "source": "ai",
+      "ms": 2673,
+      "text": "We noticed a couple of items in the wet waste bin. Please place the plastic carry bag in the dry waste bin. For the diaper, please wrap it separately and hand it over to the authorised collector for safe sanitary waste disposal. Thank you for helping keep our society clean!"
+    },
+    {
+      "id": "demo351",
+      "declared": "wet",
+      "items": [
+        "plastic carry bag → Dry waste",
+        "diaper → Sanitary waste (safety)"
+      ],
+      "lang": "hi",
+      "source": "ai",
+      "ms": 1830,
+      "text": "नमस्ते, गीले कचरे के डिब्बे में plastic carry bag और diaper मिले हैं। कृपया plastic carry bag को सूखे कचरे के डिब्बे में डालें। diaper को अलग से सुरक्षित लपेटकर रखें और सुरक्षित रूप से सौंपने के लिए अधिकृत कलेक्टर को दें। धन्यवाद।"
+    },
+    {
+      "id": "demo351",
+      "declared": "wet",
+      "items": [
+        "plastic carry bag → Dry waste",
+        "diaper → Sanitary waste (safety)"
+      ],
+      "lang": "ta",
+      "source": "ai",
+      "ms": 1786,
+      "text": "வணக்கம்! உங்கள் ஈரக் குப்பையில் பிளாஸ்டிக் பை (plastic carry bag) மற்றும் டயபர் (diaper) ஆகியவை காணப்பட்டன. பிளாஸ்டிக் பையை உலர் குப்பைத் தொட்டியில் போடுங்கள். டயபரைத் தனியாகப் பாதுகாப்பாகக் கட்டி, அங்கீகரிக்கப்பட்ட குப்பை சேகரிப்பாளரிடம் ஒப்படைக்கவும். நன்றி!"
+    },
+    {
+      "id": "demo630",
+      "declared": "dry",
+      "items": [
+        "tea bags → Wet waste",
+        "sanitary pad → Sanitary waste (safety)",
+        "tea bags → Wet waste",
+        "tea bags → Wet waste"
+      ],
+      "lang": "en",
+      "source": "ai",
+      "ms": 1795,
+      "text": "Thank you for helping with waste segregation! We noticed a few items in the dry waste bin: tea bags belong in the wet waste bin, and the sanitary pad should be wrapped separately and handed to the authorised collector. We really appreciate your care in keeping our community clean."
+    },
+    {
+      "id": "demo630",
+      "declared": "dry",
+      "items": [
+        "tea bags → Wet waste",
+        "sanitary pad → Sanitary waste (safety)",
+        "tea bags → Wet waste",
+        "tea bags → Wet waste"
+      ],
+      "lang": "hi",
+      "source": "ai",
+      "ms": 2855,
+      "text": "नमस्ते, आपके सूखे कचरे के डिब्बे में कुछ अन्य सामान मिला है। कृपया उपयोग की गई टी बैग्स (tea bags) को गीले कचरे (Wet waste) के डिब्बे में डालें। सैनिटरी पैड को सुरक्षित रूप से अलग लपेटें और अधिकृत कलेक्टर को ही सौंपें। आपके सहयोग के लिए धन्यवाद।"
+    },
+    {
+      "id": "demo630",
+      "declared": "dry",
+      "items": [
+        "tea bags → Wet waste",
+        "sanitary pad → Sanitary waste (safety)",
+        "tea bags → Wet waste",
+        "tea bags → Wet waste"
+      ],
+      "lang": "ta",
+      "source": "ai",
+      "ms": 1992,
+      "text": "வணக்கம்! உங்கள் உலர் குப்பைத் தொட்டியில் தேநீர் பைகள் (tea bags) மற்றும் சானிட்டரி பேட் (sanitary pad) காணப்பட்டன. தேநீர் பைகளை ஈரக் குப்பைத் தொட்டியில் போடுங்கள். சானிட்டரி பேட்டைத் தனியாகப் பாதுகாப்பாக மடித்து வைத்து, அங்கீகரிக்கப்பட்ட சேகரிப்பாளரிடம் பாதுகாப்பாக ஒப்படைக்கவும். நன்றி!"
+    },
+    {
+      "id": "demo968",
+      "declared": "dry",
+      "items": [
+        "tea bags → Wet waste",
+        "sanitary pad → Sanitary waste (safety)"
+      ],
+      "lang": "en",
+      "source": "ai",
+      "ms": 2035,
+      "text": "Thanks for segregating! We found tea bags and a sanitary pad in the dry waste bin. Please put tea bags in the wet waste bin, and wrap the sanitary pad separately to hand it to the authorised collector."
+    },
+    {
+      "id": "demo968",
+      "declared": "dry",
+      "items": [
+        "tea bags → Wet waste",
+        "sanitary pad → Sanitary waste (safety)"
+      ],
+      "lang": "hi",
+      "source": "ai",
+      "ms": 1772,
+      "text": "नमस्ते, आपके सूखे कचरे के डिब्बे में टी बैग्स और सैनिटरी पैड मिले हैं। कृपया टी बैग्स को गीले कचरे के डिब्बे में डालें। सैनिटरी पैड को सुरक्षित रूप से अलग लपेटकर रखें और सुरक्षित तरीके से सौंपने के लिए अधिकृत संग्राहक से कहें।"
+    },
+    {
+      "id": "demo968",
+      "declared": "dry",
+      "items": [
+        "tea bags → Wet waste",
+        "sanitary pad → Sanitary waste (safety)"
+      ],
+      "lang": "ta",
+      "source": "ai",
+      "ms": 2406,
+      "text": "வணக்கம்! உங்கள் உலர்ந்த குப்பை தொட்டியில் சில பொருட்கள் மாறி உள்ளன. தேநீர் பைகளை ஈரமான குப்பை தொட்டியில் போடவும். சானிட்டரி பேடை பாதுகாப்பாக மடித்து தனியாக வைத்து, அங்கீகரிக்கப்பட்ட சேகரிப்பாளரிடம் பாதுகாப்பாக ஒப்படைக்கவும். உங்கள் ஒத்துழைப்புக்கு நன்றி!"
+    },
+    {
+      "id": "demo0",
+      "declared": "wet",
+      "items": [
+        "plastic carry bag → Dry waste",
+        "plastic carry bag → Dry waste"
+      ],
+      "lang": "en",
+      "source": "ai",
+      "ms": 1333,
+      "text": "Thank you for helping with waste segregation! We noticed a plastic carry bag in the wet waste bin. Please place plastic carry bags in the dry waste bin for dry collection next time."
+    },
+    {
+      "id": "demo0",
+      "declared": "wet",
+      "items": [
+        "plastic carry bag → Dry waste",
+        "plastic carry bag → Dry waste"
+      ],
+      "lang": "hi",
+      "source": "ai",
+      "ms": 1622,
+      "text": "नमस्ते, आज के गीले कचरे में प्लास्टिक की थैली मिली है। कृपया इसे सूखे कचरे के डिब्बे (Dry collection) में डालें। कचरा अलग रखने में आपके सहयोग के लिए धन्यवाद।"
+    },
+    {
+      "id": "demo0",
+      "declared": "wet",
+      "items": [
+        "plastic carry bag → Dry waste",
+        "plastic carry bag → Dry waste"
+      ],
+      "lang": "ta",
+      "source": "ai",
+      "ms": 2780,
+      "text": "வணக்கம்! உங்கள் ஈரக் குப்பைத் தொட்டியில் plastic carry bag இருப்பது கண்டறியப்பட்டது. தயவுசெய்து அவற்றை உலர் குப்பைத் தொட்டியில் (Dry collection) போடுமாறு கேட்டுக்கொள்கிறோம். குப்பைகளைத் தரம் பிரித்து உதவுவதற்கு மிக்க நன்றி."
+    },
+    {
+      "id": "demo149",
+      "declared": "wet",
+      "items": [
+        "aluminium foil → Dry waste",
+        "chips packet → Dry waste",
+        "plastic carry bag → Dry waste",
+        "plastic carry bag → Dry waste"
+      ],
+      "lang": "en",
+      "source": "ai",
+      "ms": 1684,
+      "text": "Hi, we noticed a few items in your wet waste bin that belong elsewhere. Please move the aluminium foil, chips packet, and plastic carry bags to your dry waste bin (Dry collection). Thank you for helping keep our society clean!"
+    },
+    {
+      "id": "demo149",
+      "declared": "wet",
+      "items": [
+        "aluminium foil → Dry waste",
+        "chips packet → Dry waste",
+        "plastic carry bag → Dry waste",
+        "plastic carry bag → Dry waste"
+      ],
+      "lang": "hi",
+      "source": "ai",
+      "ms": 3976,
+      "text": "नमस्ते, आज आपके गीले कचरे के डिब्बे में कुछ सूखा कचरा मिला। कृपया एल्युमिनियम फॉयल, चिप्स का पैकेट और प्लास्टिक कैरी बैग को सूखे कचरे के डिब्बे (ड्राई कलेक्शन) में डालें। आपके सहयोग के लिए धन्यवाद!"
+    },
+    {
+      "id": "demo149",
+      "declared": "wet",
+      "items": [
+        "aluminium foil → Dry waste",
+        "chips packet → Dry waste",
+        "plastic carry bag → Dry waste",
+        "plastic carry bag → Dry waste"
+      ],
+      "lang": "ta",
+      "source": "ai",
+      "ms": 2738,
+      "text": "உங்கள் ஈரக் கழிவுக் கூடையில் அலுமினியத் தாள், சிப்ஸ் பாக்கெட் மற்றும் பிளாஸ்டிக் பைகள் உள்ளன. இவற்றை உலர் கழிவுக் கூடையில் போடுமாறு அன்புடன் கேட்டுக்கொள்கிறோம். ஒத்துழைப்புக்கு நன்றி!"
+    },
+    {
+      "id": "demo318",
+      "declared": "wet",
+      "items": [
+        "milk pouch → Dry waste",
+        "aluminium foil → Dry waste",
+        "chips packet → Dry waste",
+        "chips packet → Dry waste"
+      ],
+      "lang": "en",
+      "source": "ai",
+      "ms": 1533,
+      "text": "Hello! We found a few items in your wet waste bin that belong in dry waste. Please put the milk pouch, aluminium foil, and chips packets in the dry waste bin for dry collection. Thank you for helping with waste segregation!"
+    },
+    {
+      "id": "demo318",
+      "declared": "wet",
+      "items": [
+        "milk pouch → Dry waste",
+        "aluminium foil → Dry waste",
+        "chips packet → Dry waste",
+        "chips packet → Dry waste"
+      ],
+      "lang": "hi",
+      "source": "ai",
+      "ms": 2544,
+      "text": "नमस्ते! आपके गीले कचरे के डिब्बे में दूध का पैकेट, एल्युमिनियम फॉयल और चिप्स का पैकेट मिले हैं। कृपया इन्हें सूखे कचरे के डिब्बे में डालें। आपके सहयोग के लिए धन्यवाद!"
+    },
+    {
+      "id": "demo318",
+      "declared": "wet",
+      "items": [
+        "milk pouch → Dry waste",
+        "aluminium foil → Dry waste",
+        "chips packet → Dry waste",
+        "chips packet → Dry waste"
+      ],
+      "lang": "ta",
+      "source": "ai",
+      "ms": 2101,
+      "text": "வணக்கம்! உங்கள் ஈரக் கழிவுத் தொட்டியில் பால் கவர், அலுமினிய ஃபாயில் மற்றும் சிப்ஸ் பாக்கெட்டுகள் காணப்பட்டன. இவை அனைத்தும் உலர் கழிவுகள் பிரிவைச் சேர்ந்தவை, எனவே இவற்றை உலர் கழிவுத் தொட்டியில் (உலர் சேகரிப்பு) போடுமாறு அன்புடன் கேட்டுக்கொள்கிறோம். உங்கள் ஒத்துழைப்புக்கு மிக்க நன்றி!"
+    },
+    {
+      "id": "demo483",
+      "declared": "wet",
+      "items": [
+        "aluminium foil → Dry waste"
+      ],
+      "lang": "en",
+      "source": "ai",
+      "ms": 1130,
+      "text": "Thank you for sorting your waste! We noticed some aluminium foil in the wet waste bin. Please place aluminium foil in the dry waste bin for dry collection."
+    },
+    {
+      "id": "demo483",
+      "declared": "wet",
+      "items": [
+        "aluminium foil → Dry waste"
+      ],
+      "lang": "hi",
+      "source": "ai",
+      "ms": 1291,
+      "text": "नमस्ते! आपके गीले कचरे के डिब्बे में एल्युमिनियम फॉयल मिली है। कृपया अगली बार इसे सूखे कचरे के डिब्बे (ड्राई कलेक्शन) में डालें। कचरा अलग करने में आपके सहयोग के लिए धन्यवाद!"
+    },
+    {
+      "id": "demo483",
+      "declared": "wet",
+      "items": [
+        "aluminium foil → Dry waste"
+      ],
+      "lang": "ta",
+      "source": "ai",
+      "ms": 2616,
+      "text": "வணக்கம்! உங்கள் ஈரக் கழிவுத் தொட்டியில் அலுமினிய ஃபாயில் இருந்தது. இதனை உலர் கழிவுத் தொட்டியில் (உலர் சேகரிப்பு) போடுமாறு அன்புடன் கேட்டுக்கொள்கிறோம். உங்கள் ஒத்துழைப்பிற்கு நன்றி!"
+    },
+    {
+      "id": "demo619",
+      "declared": "wet",
+      "items": [
+        "chips packet → Dry waste"
+      ],
+      "lang": "en",
+      "source": "ai",
+      "ms": 2710,
+      "text": "Hi, we noticed a chips packet in your wet waste bin. Please place it in the dry waste bin for dry collection next time. Thank you for helping keep our society clean!"
+    },
+    {
+      "id": "demo619",
+      "declared": "wet",
+      "items": [
+        "chips packet → Dry waste"
+      ],
+      "lang": "hi",
+      "source": "ai",
+      "ms": 2561,
+      "text": "नमस्ते, आज आपके गीले कचरे के डिब्बे में चिप्स का पैकेट मिला है। कृपया इसे सूखे कचरे के डिब्बे में डालें। आपके सहयोग के लिए धन्यवाद!"
+    },
+    {
+      "id": "demo619",
+      "declared": "wet",
+      "items": [
+        "chips packet → Dry waste"
+      ],
+      "lang": "ta",
+      "source": "ai",
+      "ms": 1766,
+      "text": "வணக்கம்! உங்கள் ஈரக் கழிவுத் தொட்டியில் சிப்ஸ் பாக்கெட் இருந்தது. சிப்ஸ் பாக்கெட்டை உலர் கழிவுத் தொட்டியில் போடவும். உங்கள் ஒத்துழைப்புக்கு மிக்க நன்றி."
+    },
+    {
+      "id": "demo797",
+      "declared": "wet",
+      "items": [
+        "milk pouch → Dry waste"
+      ],
+      "lang": "en",
+      "source": "ai",
+      "ms": 1386,
+      "text": "Hi, we noticed a milk pouch in your wet waste bin. Please move it to your dry waste bin for dry collection. Thank you for helping keep our society clean!"
+    },
+    {
+      "id": "demo797",
+      "declared": "wet",
+      "items": [
+        "milk pouch → Dry waste"
+      ],
+      "lang": "hi",
+      "source": "ai",
+      "ms": 1599,
+      "text": "नमस्ते! आपके गीले कचरे के डिब्बे में दूध का खाली पैकेट (milk pouch) मिला है। कृपया इसे सूखे कचरे के डिब्बे में डालें। कचरे को अलग रखने में आपके सहयोग के लिए धन्यवाद!"
+    },
+    {
+      "id": "demo797",
+      "declared": "wet",
+      "items": [
+        "milk pouch → Dry waste"
+      ],
+      "lang": "ta",
+      "source": "ai",
+      "ms": 2186,
+      "text": "வணக்கம்! உங்கள் ஈரக் கழிவுத் தொட்டியில் பால் கவர் காணப்பட்டது. தயவுசெய்து அதனை உலர் கழிவுத் தொட்டியில் (Dry collection) போடுமாறு அன்புடன் கேட்டுக்கொள்கிறோம். ஒத்துழைப்புக்கு மிக்க நன்றி."
+    },
+    {
+      "id": "demo976",
+      "declared": "dry",
+      "items": [
+        "food leftovers → Wet waste"
+      ],
+      "lang": "en",
+      "source": "ai",
+      "ms": 1423,
+      "text": "Hello! We noticed some food leftovers in your dry waste bin. Please move them to the wet waste bin for wet collection. Thank you for helping keep our society clean!"
+    },
+    {
+      "id": "demo976",
+      "declared": "dry",
+      "items": [
+        "food leftovers → Wet waste"
+      ],
+      "lang": "hi",
+      "source": "ai",
+      "ms": 1776,
+      "text": "नमस्ते! आपके सूखे कचरे के डिब्बे में बचा हुआ खाना मिला है। कृपया इसे गीले कचरे के डिब्बे में डालें। कचरा अलग करने में आपके सहयोग के लिए धन्यवाद!"
+    },
+    {
+      "id": "demo976",
+      "declared": "dry",
+      "items": [
+        "food leftovers → Wet waste"
+      ],
+      "lang": "ta",
+      "source": "ai",
+      "ms": 1686,
+      "text": "வணக்கம், உங்கள் உலர் குப்பைத் தொட்டியில் மீதமான உணவுப் பொருட்கள் இருந்தன. இவை ஈரக் குப்பைப் பிரிவைச் சேர்ந்தவை என்பதால், அடுத்த முறை இவற்றை ஈரக் குப்பைத் தொட்டியில் போடுமாறு அன்புடன் கேட்டுக்கொள்கிறோம்."
+    },
+    {
+      "id": "demo1119",
+      "declared": "wet",
+      "items": [
+        "aluminium foil → Dry waste",
+        "aluminium foil → Dry waste",
+        "plastic carry bag → Dry waste"
+      ],
+      "lang": "en",
+      "source": "ai",
+      "ms": 1978,
+      "text": "Thank you for helping keep our society clean. We found aluminium foil and a plastic carry bag in the wet waste bin. Please move both to the dry waste bin for dry collection."
+    },
+    {
+      "id": "demo1119",
+      "declared": "wet",
+      "items": [
+        "aluminium foil → Dry waste",
+        "aluminium foil → Dry waste",
+        "plastic carry bag → Dry waste"
+      ],
+      "lang": "hi",
+      "source": "ai",
+      "ms": 1969,
+      "text": "नमस्ते! आपके गीले कचरे के डिब्बे में एल्युमिनियम फॉयल और प्लास्टिक कैरी बैग मिले हैं। कृपया इन्हें सूखे कचरे के डिब्बे (ड्राई कलेक्शन) में डालें। कचरा अलग करने में आपके सहयोग के लिए धन्यवाद।"
+    },
+    {
+      "id": "demo1119",
+      "declared": "wet",
+      "items": [
+        "aluminium foil → Dry waste",
+        "aluminium foil → Dry waste",
+        "plastic carry bag → Dry waste"
+      ],
+      "lang": "ta",
+      "source": "ai",
+      "ms": 1780,
+      "text": "வணக்கம், உங்கள் ஈரக் கழிவு தொட்டியில் அலுமினியத் தாள் மற்றும் பிளாஸ்டிக் பை காணப்பட்டன. இவை இரண்டையும் உலர் கழிவு தொட்டியில் போடுமாறு அன்புடன் கேட்டுக்கொள்கிறோம். ஒத்துழைப்புக்கு நன்றி."
+    }
+  ]
+}

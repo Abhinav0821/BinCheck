@@ -1,0 +1,23 @@
+{
+  "tuw-01": [], "tuw-02": [], "tuw-03": [], "tuw-04": [], "tuw-05": [], "tuw-06": [], "tuw-07": [],
+  "tuw-08": [{"box":[226,215,371,296],"label":"wooden food stick"},{"box":[436,361,607,563],"label":"wooden food sticks"},{"box":[282,326,355,400],"label":"small printed sticker / packaging"}],
+  "tuw-09": [], "tuw-10": [],
+  "tuw-11": [{"box":[295,371,429,450],"label":"small non-organic fragments, grouped (partly obscured)"}],
+  "tuw-12": [{"box":[740,220,855,327],"label":"red and blue food wrapper"}],
+  "tuw-13": [{"box":[381,403,408,431],"label":"small printed sticker"}],
+  "tuw-14": [{"box":[553,166,620,216],"label":"small folded packaging fragment"}],
+  "tuw-15": [{"box":[335,49,732,320],"label":"transparent packaging film"},{"box":[215,161,324,369],"label":"loose transparent plastic"}],
+  "tuw-16": [{"box":[616,89,784,363],"label":"partly hidden food tray"},{"box":[159,113,681,534],"label":"occluded clear packaging below vegetable waste, grouped"}],
+  "tuw-17": [{"box":[395,0,939,513],"label":"food-soiled tray"},{"box":[313,307,507,504],"label":"printed cup lid"}],
+  "tuw-18": [{"box":[537,53,814,460],"label":"partly buried food tray"},{"box":[92,77,170,232],"label":"colored wrapper fragments"}],
+  "tuw-19": [{"box":[0,0,895,563],"label":"large clear plastic bottle"},{"box":[709,301,866,488],"label":"soiled tray fragment"}],
+  "tuw-20": [{"box":[0,0,926,563],"label":"large clear plastic bottle"}],
+  "tuw-21": [{"box":[171,24,488,355],"label":"crumpled clear plastic"},{"box":[488,109,670,269],"label":"green packaging"},{"box":[308,417,357,485],"label":"small green fragment"}],
+  "tuw-22": [{"box":[598,293,808,502],"label":"printed wrapper"}],
+  "tuw-23": [{"box":[674,359,810,499],"label":"small printed packaging"}],
+  "tuw-24": [{"box":[77,120,875,549],"label":"large orange snack wrapper"},{"box":[489,338,575,394],"label":"banana sticker"}],
+  "tuw-25": [{"box":[0,100,555,563],"label":"cardboard carton"},{"box":[425,0,762,563],"label":"clear plastic tray"}],
+  "tuw-26": [{"box":[0,0,1000,563],"label":"clear and printed packaging, grouped"}],
+  "tuw-27": [{"box":[456,281,689,449],"label":"partly obscured plastic fragments, grouped"}],
+  "tuw-28": [], "tuw-29": [], "tuw-30": []
+}

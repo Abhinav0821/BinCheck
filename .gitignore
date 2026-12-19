@@ -42,3 +42,12 @@ next-env.d.ts
 
 # BinCheck local data
 /data
+
+# evaluation photos and caches (third-party images and large files stay local)
+/data/heldout/*.jpg
+/data/safety/
+/data/finetune/deps/
+/data/finetune/hf-cache/
+/data/finetune/torch-cache/
+/data/finetune/*.pt
+/data/models/logs/

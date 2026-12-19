@@ -1,89 +1,130 @@
 # BinCheck
 
-**Catch the wrong item before it ruins the load.**
+**Prevent waste contamination before collection.**
 
-BinCheck is for housing societies. The waste collector photographs each household's bin at the doorstep. BinCheck finds every item that is in the wrong stream and scores the segregation with a published formula. It then sends the household one plain instruction per mistake, in English or Hindi, and the society dashboard tracks the contamination rate week by week.
+BinCheck is a mobile-first adaptive waste-audit system for Indian housing societies. It allocates a limited daily inspection budget to households where intervention is likely to matter, detects sorting errors and safety risks in bin photos, and tracks whether residents or authorized collectors correct them. An impact dashboard shows verified diversions, representative contamination measurements, and the relative efficiency of adaptive and random inspections.
 
-Built for **Arbiter Hacks V1, Theme Track: Rethinking Waste**.
+Built for **Arbiter Hacks V1 — Rethinking Waste**.
 
-## The waste problem we target
+## The waste problem and how we would measure impact
 
-India's Solid Waste Management Rules, 2016 require every household to segregate waste at source into wet, dry and domestic hazardous streams, with sanitary waste wrapped separately. In practice, segregation fails at the bin. A few wrong items spoil a whole load:
-- A plastic bag in the wet bin ruins compost.
-- Food in the dry bin soils the recyclables.
-- A battery or diaper in either bin puts waste workers at risk.
+Household waste segregation failures contaminate wet and dry collection streams and expose waste workers to hazardous and sanitary materials. Daily inspection of every household is costly and impractical. In a pilot society, BinCheck would allocate a fixed inspection budget and reserve 20% of slots for random household sampling. Measure pre-collection visible contamination and periodically weigh contaminants in sampled loads, compare two baseline weeks against four intervention weeks, and track confirmed corrections, safety-risk handovers, inspection time and contaminants found per audit. Compare the adaptive policy against a randomized inspection policy under equal staffing and audit budgets. The aim is lower contamination and higher verified prevention per minute; these are pilot endpoints, not results claimed from demonstration data.
 
-Collectors see this every morning but have no way to tell a household specifically what went wrong. Societies have no number to manage against.
+The rulebook follows India's [Solid Waste Management Rules, 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2246814&lang=1&reg=1), which prescribe four source-segregation streams (wet, dry, sanitary and special care). E-waste has a separate authorized handover pathway. Collection arrangements can vary locally.
 
-**How we would measure whether it works:** the primary metric is the **contamination rate**, the share of counted items found in the wrong bin. We would measure it for every household in a pilot society:
-- **Baseline:** two weeks of scans with no feedback sent to households.
-- **Feedback period:** four weeks with feedback sent to households.
-- **Success:** the society's weekly contamination rate falls below 10%, the level that composting units and material recovery facilities can work with, and at least 70% of households improve their own rate.
+## Run locally
 
-We would also track three secondary metrics:
-- the number of safety-risk items (batteries, sharps, sanitary waste) intercepted before collection
-- the share of perfectly sorted bins
-- agreement between BinCheck and a collector's manual check on a weekly 5% sample, to keep the model honest
-
-## What it does
-
-1. **Scan** (`/`). Pick the society, the flat and which bin it is (wet, dry, hazardous, sanitary, e-waste), then take a photo. BinCheck returns:
-   - the photo with every item outlined: red for the wrong bin, green for correct, dashed grey for "not sure"
-   - a 0–100 score and an A–F grade
-   - a "what to fix" list ordered by harm, each entry saying where the item belongs, with a one-line instruction in English or Hindi
-2. **Share.** One tap sends the household a WhatsApp message linking to its result card (`/scan/[id]`).
-3. **Society dashboard** (`/dashboard`). Shows:
-   - the weekly contamination rate against the 10% target
-   - the most common wrong items
-   - safety-risk items caught
-   - each household's earlier and recent contamination, sorted so the collector knows whose door to knock on first
-4. **How scoring works** (`/how`). The full rulebook and harm matrix, published so any resident can check their grade.
-
-### Design decisions that matter
-- **The model classifies; code scores.** Claude only says what each item is, which stream it belongs to and where it is. The score is plain arithmetic in [`src/lib/rules.ts`](src/lib/rules.ts), covered by unit tests:
-
-  `score = 100 × correct ÷ (correct + harm points)`
-
-- **Not every mistake is equal.** Harm weights are 3 for a safety risk, 2 for an item that spoils the load and 1 for a nuisance. One battery in an otherwise clean dry bin drops the grade to D.
-- **Never penalise what the camera couldn't see.** Items with confidence below 0.5 are shown with a dashed outline and never counted.
-- **Pixel-exact boxes.** The browser resizes each photo to exactly the size Claude processes ([`src/lib/image.ts`](src/lib/image.ts)). The bounding boxes Claude returns therefore line up with the stored image, with no rescaling guesswork.
-- **Hindi first-class.** Every instruction and summary comes back in English and in conversational Hindi. The whole UI switches with one toggle.
-
-## How we built it
-
-- **Next.js 16** (App Router, TypeScript, Tailwind CSS 4) and **Recharts** for the dashboard.
-- **A vision model from either provider**, behind one interface ([`src/lib/analyze.ts`](src/lib/analyze.ts)). Both return the same JSON, validated by a Zod schema, and use the same India-specific rules card in the system prompt.
-  - **Gemini** (`gemini-helium` by default) through Google's `@google/genai` SDK. It returns normalised `box_2d` boxes, which we convert to pixels.
-  - **Claude** (`claude-opus-5-5`) through the Anthropic SDK. It returns pixel boxes and uses structured outputs and server-side refusal fallbacks.
-  - Scoring never depends on which model ran.
-- **Storage:** a small file-backed store (`data/scans.json` plus the photos), enough for a society pilot and isolated in [`src/lib/store.ts`](src/lib/store.ts) so it can be swapped for Postgres.
-- **Tests:** unit tests for the scoring rules (`npm test`).
-
-## Run it
+Requires Node.js 22 or later.
 
 ```bash
-npm install
-# needed for scanning only: put ONE of these in .env.local
-# GEMINI_API_KEY=...       free tier from Google AI Studio (aistudio.google.com)
-# ANTHROPIC_API_KEY=...
-npm run seed                         # optional: 6 weeks of clearly labelled sample data for the dashboard
-npm run dev                          # http://localhost:3000
+npm ci
+npm run seed        # optional: generated history from 200 households; preserves live records
+npm run dev         # http://localhost:3000
 ```
 
-Optional settings:
-- `BINCHECK_PROVIDER` (`gemini` or `anthropic`; default: whichever key is set, Gemini first)
-- `BINCHECK_MODEL` (default `gemini-helium` or `claude-opus-5-5`)
-- `BINCHECK_EFFORT` (`low`, `medium` or `high`; default `medium`)
-- `BINCHECK_DATA_DIR` (default `./data`)
+Scanning requires one API credential in `.env.local`:
 
-On Gemini's free tier, Google may use prompts and responses to improve its products. For a real pilot, use a paid key: Gemini prepaid credits can be bought with UPI in India.
+```dotenv
+GEMINI_API_KEY=your_key
+# or ANTHROPIC_API_KEY=your_key
+```
 
-Sample data is marked `demo: true`. The dashboard labels it as sample data, and scans from the scanner appear alongside it.
+Optional configuration:
 
-## What we'd do next
+| Environment variable | Purpose |
+| --- | --- |
+| `BINCHECK_PROVIDER` | `gemini` or `anthropic`; Gemini first if both are available |
+| `BINCHECK_MODEL` | Override default `gemini-helium` or `claude-opus-5-5` |
+| `BINCHECK_EFFORT` | `low`, `medium` or `high`; defaults to medium |
+| `BINCHECK_DATA_DIR` | Writable persistent data directory, default `./data` |
+| `BINCHECK_ACCESS_PIN` | Required in production for collector pages and APIs. HTTP Basic username `collector`; use a strong password and HTTPS. Development offers optional authentication. |
+| `BINCHECK_INPUT_USD_PER_MILLION` | Actual provider input price in USD per million tokens |
+| `BINCHECK_OUTPUT_USD_PER_MILLION` | Actual provider output price in USD per million tokens |
+| `BINCHECK_BENCHMARK_DIR` | Path to local benchmark images/results, default `./data/benchmark` |
 
-- **Pilot** with one housing society and publish the before/after contamination numbers.
-- **Measure accuracy:** build a labelled set of Indian household bin photos and report per-stream precision and recall. Use collector corrections ("this was actually correct") as feedback.
-- **Collector mode:** a queue of flats on each route, offline capture, and uploads that sync later.
-- **Ward-level view** for urban local bodies: contamination by society, and where to send awareness drives.
-- **More languages:** Tamil, Bengali, Marathi and Kannada, plus a voice note version of the feedback for residents who prefer audio.
+For a production-like run including offline app-shell caching:
+
+```bash
+npm run build
+# Set BINCHECK_ACCESS_PIN to your chosen strong password in .env.local before starting.
+npm start
+```
+
+Open BinCheck once online at localhost or over HTTPS to cache the app shell. Capture jobs are stored in IndexedDB and processed up to three at a time while an authorized collector page is open and connectivity is available. If the browser is closed during an upload, reopening the app resumes pending jobs. A failed API response remains in the queue for explicit retry. The backend deduplicates retried capture IDs. For a private pilot, use HTTPS. Production collector pages and APIs return an error until a collector password is configured. Resident feedback stays accessible through its private token. File storage is intended for a persistent, single-server pilot, not an ephemeral serverless filesystem or multiple server instances.
+
+## Collector workflow
+
+1. Configure a society, household roster, and daily audit budget. The sample society displays generated history; use a new society for live audits.
+2. Select a prioritized or randomly sampled household in tower-by-tower, top-floor-first walking order. Batch and folder uploads match the filename or folder to the roster, then use file modification timestamps to assign remaining photos to the route. Review matches before submitting. Its bin stream and flat number are prefilled. Scan a printed bin QR label with the phone camera to prefill the same details directly.
+3. Take a photo or submit a batch (up to 50). The app saves captures atomically on the device and runs AI analysis in the background while the collector continues. An audit is counted once per flat/day; retakes are separate manual inspections.
+4. Review the annotated result. Confirm or edit uncertain detections, exclude false detections, add missed items, or complete a direct human inspection. Empty or unreadable AI output requires review.
+5. Send the resident concise instructions through WhatsApp and explicitly confirm sending. Each outstanding finalized inspection has its own notice, including different bins from the same flat. The private feedback link lets the resident report a correction without exposing the bin photo or collector dashboard. A collector confirms safe diversion before it counts as verified prevention. Severe risks require an explicit safe-handover attestation.
+6. Record occasional measured total and contaminant weights. The impact dashboard shows open alerts, verified diversions, corrections, repeated errors, representative random-sample contamination, weighed contamination, and operational timing.
+
+## Technical design
+
+### Adaptive inspection scheduling
+
+For each household, a Beta(1,1) prior estimates the probability of a contamination event from its latest 20 prior complete inspections. The expected risk is combined with posterior uncertainty, overdue time, recent severe risks and recurrent contamination. A date-seeded shuffle allocates 20% of slots to representative random sampling first. Remaining slots are selected by priority. Same-day outcomes cannot influence that day's plan. The rule is published at `/how`.
+
+Two comparisons are visible on the dashboard: historical replay restricted to observed household-days, and a fully synthetic 200-household experiment. The latter compares separate adaptive and uniform-random histories over identical simulated daily outcomes and equal budgets. At 25 inspections/day over 42 simulated days, the adaptive policy finds 790 contaminants vs. 412 under random selection in the documented stationary-risk scenario (1050 inspection slots each). These figures are simulated detections, not verified real-world waste diversion.
+
+### Decision-aware vision and rule engine
+
+- Gemini or Claude returns structured object detections, bounding boxes, material categories, handling requirements, visible condition and heuristic confidence. Zod validates the responses.
+- TypeScript maps observed attributes to the 2026 rules, including food-soiled packaging and unwrapped sanitary waste. Scoring is deterministic and severity-weighted. The model does not compute the score.
+- A second pass is called selectively for safety items, uncertainty that could change the decision, and empty detections. Sharp extracts a detail crop where helpful while preserving the full frame for matching and detection. Spatial agreement and decision-relevant attributes determine confirmation. Conflicts and failed verification remain visible for human review.
+- Scoring, correction status, human review history and measured mass are separately persisted in each inspection record. This allows the dashboard to distinguish detections, reports, and verified corrective actions.
+- The application uses Next.js 16, TypeScript, Tailwind CSS, Recharts, IndexedDB, a service worker, and a single-server atomic file store.
+
+## Empirical model evaluation
+
+**36 real photographs, paired baseline and enhanced inference using `gemini-helium`.** The development cohort contains 30 photos from TU Wien's manually labeled SmartTrashCan dataset; the enhanced pipeline was refined using this cohort after the initial evaluation. The separate six-photo safety challenge includes sanitary and electronic waste, an annotated discarded battery, and two sanitary-product scenarios. Challenge images outside actual bins are assigned a counterfactual dry collection stream; results do not establish real sorting behavior. One unused-diaper product photo was correctly referred for review by the enhanced model because it did not depict an actual waste bin.
+
+| Metric (36 matched images) | Single-pass baseline | Enhanced |
+| --- | ---: | ---: |
+| Photo contamination precision | 92.0% | **95.7%** |
+| Photo contamination recall | **95.8%** | 91.7% |
+| Contaminant alert or mandatory review recall | 95.8% | 95.8% |
+| Contaminant region precision (IoU ≥ 0.3) | 59.2% | **62.2%** |
+| Contaminant region recall (IoU ≥ 0.3) | **87.9%** | 84.8% |
+| Safety regions recalled | 4/4 | 4/4 |
+| Safety challenge alert or review | 6/6 | 6/6 |
+| Median AI latency | 8.24s | 8.92s |
+| P95 AI latency | 13.38s | 24.28s |
+| Mean AI calls | 1.00 | 1.28 |
+| Mean input/output tokens | 2182 / 2075 | 3608 / 2940 |
+
+The enhanced approach increases precision while preserving the same alert-or-review recall. It sends more cases for human review and has higher tail latency. Region recall decreases slightly. The benchmark is small, the development photos come from one source household, and the safety cohort is too small to establish general hazard recall. No measured field-level effect is claimed. Collector interaction time is recorded separately from AI latency; actual under-five-second usability is a field pilot target. Monetary cost is an estimate using public standard paid-tier rates for Gemini Helium ($1.50 input and $7.50 output per million tokens, [19 Dec 2026 pricing](https://ai.google.dev/gemini-api/docs/pricing#gemini-helium)) or explicitly configured rates. Free-tier usage, caching discounts and taxes are excluded. See [full paired results](benchmark/results.json), [initial development run](benchmark/iteration1-results.json), and [benchmark documentation](benchmark/README.md).
+
+### Latest model comparison
+
+Five Gemini models were compared on 26 matched held-out photographs. A later paired comparison of Helium and Gemini 3.1 Pro Preview covered 28 held-out photographs, 10 household photographs and 15 safety cases (including development and additional challenge cases). On the 28 held-out photographs Helium obtained F1 0.895 (17 TP, 1 FP, 3 FN), and Pro obtained 0.923. Helium detected 13/15 safety cases and referred the two remaining cases for review. None of these 15 cases was incorrectly cleared. The sample is small and partly drawn from an Austrian household; it does not establish performance across Indian housing societies. Pro's held-out selection-set paired bootstrap interval for F1 improvement includes zero, and Helium performed better on the 10 household photographs. The production model remains Helium. The local Qwen3-VL trial produced six predictions before a connection failure and is preliminary. See [five-model results](benchmark/models/results.json) and [paired results](benchmark/models/results-helium-pro.json).
+
+### Fine-tuning decision
+
+Fine-tuning could improve domain-specific classification and reduce uncertainty after collecting diverse Indian household inspection photos and high-quality human labels. The current 36 evaluation photos are insufficient and some are from the same household, so using them to train the model would risk overfitting and invalidate the evaluation. The configured Gemini Developer API model was not weight-fine-tuned. Google Cloud supports supervised multimodal tuning on certain Gemini models and recommends starting with at least 100 examples. [Google Cloud tuning data guidance](https://docs.cloud.google.com/gemini/platform/models/capabilities/tuning/supervised-tuning/prepare-data)
+
+A subsequent 51/20/24-photo auxiliary MobileNetV3 experiment improved test AUROC from 0.671 (frozen head) to 0.707 (fine-tuned). The prespecified fusion gate failed. Retrospective threshold analysis suggests possible improvements that require an independent holdout before adoption. No auxiliary model is included in production. See the [fine-tuning experiment](benchmark/finetune/README.md).
+
+The existing review records support gathering real training data. A future tuning study should independently label visible objects, confirm bounding boxes and condition attributes, split data by housing society, train only on the training split, select using a separate validation set, and compare on an untouched test set for safety recall, precision, cost, latency and coverage. Release a tuned model only if it improves these metrics under the intended real collection workflow.
+
+## Tests and demo
+
+```bash
+npm test
+npm run lint
+npm run build
+```
+
+### Suggested 2–3 minute demo video
+
+- 0:00–0:25 — explain contamination at source and the 25-of-200 inspection constraint.
+- 0:25–0:55 — show the building map, risk-based and random slots, walking order, and batch capture.
+- 0:55–1:35 — inspect a real public benchmark photo, show the annotated result and correct an uncertain item. Record a verified correction using the collector interface; label the scenario as a demonstration.
+- 1:35–2:10 — show the resident feedback link, explicit notice confirmation, verified corrections and the society/tower/flat reports.
+- 2:10–2:40 — show the held-out model comparison and the equal-budget policy simulation. Identify the sample data and explain the planned field pilot.
+
+## What's next
+
+Run the first real pilot in a consenting housing society, validate capture interaction and time budgets, collect independently reviewed Indian bin images, and evaluate a tuned lightweight detector or supported multimodal foundation model on a household-disjoint holdout. For deployment across multiple societies, move the atomic file store to transactional database storage and add individual collector accounts and role-based access.

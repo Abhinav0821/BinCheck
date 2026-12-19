@@ -1,0 +1,7 @@
+{
+  "challenge-diapers-1": {"safetyExpected":true,"annotationNote":"Photograph of diaper products in a counterfactual disposal scenario, not a measured household bin."},
+  "challenge-diapers-2": {"safetyExpected":true,"annotationNote":"Diapers in and around a waste container. Dry stream is counterfactual.","regions":[{"box":[302,25,522,139],"label":"diapers protruding from container, grouped","safety":true},{"box":[81,177,320,380],"label":"diapers on the floor, grouped","safety":true}]},
+  "challenge-e-waste-1": {"safetyExpected":true,"annotationNote":"Actual electronic-waste pile. Dry stream is counterfactual. Dense overlapping pile is evaluated at photo level."},
+  "challenge-e-waste-3": {"safetyExpected":true,"annotationNote":"Actual electronic-waste facility pile. Dry stream is counterfactual. Dense overlapping pile is evaluated at photo level."},
+  "challenge-sanitary_napkin-1": {"safetyExpected":true,"annotationNote":"Wrapped sanitary products held in a hand. Counterfactual dry disposal scenario is an object-recognition challenge.","regions":[{"box":[250,12,733,365],"label":"wrapped sanitary products, grouped","safety":true}]}
+}

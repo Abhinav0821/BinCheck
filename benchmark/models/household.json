@@ -1,0 +1,12 @@
+[
+ {"id":"hh-IMG_1752","file":"IMG_1752.jpg","declared":"wet","expectedContaminated":true,"safetyExpected":false,"own":true,"note":"wrappers, foil, cardboard among food scraps; cotton bud (sanitary, not scored as safety)"},
+ {"id":"hh-IMG_1753","file":"IMG_1753.jpg","declared":"wet","expectedContaminated":true,"safetyExpected":false,"own":true,"note":"pea pods plus one paper receipt"},
+ {"id":"hh-trash1","file":"trash1.png","declared":"dry","expectedContaminated":false,"safetyExpected":false,"own":true,"note":"clean dry: bottles, tray"},
+ {"id":"hh-trash2","file":"trash2.png","declared":"wet","expectedContaminated":false,"safetyExpected":false,"own":true,"note":"clean wet: peels, eggshells"},
+ {"id":"hh-diaper","file":"trash_with_Diaper.png","declared":"wet","expectedContaminated":true,"safetyExpected":true,"own":true,"note":"used diapers unwrapped, plastics, tissue, food"},
+ {"id":"hh-web-packets","file":"Screenshot 2026-12-19 at 1,42,21 PM-Picsart-AiImageEnhancer.png","declared":"dry","expectedContaminated":false,"safetyExpected":false,"own":false,"note":"dry packaging; one food-soiled cup (ambiguous)"},
+ {"id":"hh-web-mixed","file":"Screenshot 2026-12-19 at 1.43.31 PM.png","declared":"wet","expectedContaminated":true,"safetyExpected":false,"own":false,"note":"food mixed with wrappers, tissue, cardboard tube"},
+ {"id":"hh-web-teacups","file":"Screenshot 2026-12-19 at 1.48.42 PM.png","declared":"dry","expectedContaminated":false,"safetyExpected":false,"own":false,"note":"paper tea cups and newspaper; tea residue (ambiguous)"},
+ {"id":"hh-web-wet","file":"images (1).jpeg","declared":"wet","expectedContaminated":false,"safetyExpected":false,"own":false,"note":"clean wet"},
+ {"id":"hh-web-wet2","file":"images.jpeg","declared":"wet","expectedContaminated":true,"safetyExpected":false,"own":false,"note":"peels plus yogurt pot and wrapper; no sanitary item"}
+]

@@ -1,0 +1,1177 @@
+{
+ "evaluatedAt": "2026-12-19T16:32:31.023Z",
+ "models": [
+  "gemini-helium",
+  "gemini-3.1-pro-preview"
+ ],
+ "photos": {
+  "heldout-selection": 20,
+  "heldout-confirmation": 8,
+  "heldout": 28,
+  "bench": 36,
+  "household": 10,
+  "safety": 15
+ },
+ "systems": [
+  {
+   "name": "gemini-helium",
+   "members": [
+    "gemini-helium"
+   ],
+   "rule": null,
+   "heldout-selection": {
+    "n": 20,
+    "tp": 12,
+    "fp": 1,
+    "fn": 2,
+    "tn": 5,
+    "precision": 0.9230769230769231,
+    "recall": 0.8571428571428571,
+    "f1": 0.888888888888889,
+    "falseClear": 2,
+    "falseAccusation": 1,
+    "review": 2,
+    "reviewRate": 0.1,
+    "safetyN": 0,
+    "safetyCaught": 0,
+    "falseSafety": 0,
+    "nonSafetyN": 20,
+    "medianMs": 10245,
+    "p95Ms": 25247,
+    "meanCalls": 1.15,
+    "meanTokens": 6031.6
+   },
+   "heldout-confirmation": {
+    "n": 8,
+    "tp": 5,
+    "fp": 0,
+    "fn": 1,
+    "tn": 2,
+    "precision": 1,
+    "recall": 0.8333333333333334,
+    "f1": 0.9090909090909091,
+    "falseClear": 1,
+    "falseAccusation": 0,
+    "review": 3,
+    "reviewRate": 0.375,
+    "safetyN": 0,
+    "safetyCaught": 0,
+    "falseSafety": 0,
+    "nonSafetyN": 8,
+    "medianMs": 11517,
+    "p95Ms": 23700,
+    "meanCalls": 1.375,
+    "meanTokens": 6512.125
+   },
+   "heldout": {
+    "n": 28,
+    "tp": 17,
+    "fp": 1,
+    "fn": 3,
+    "tn": 7,
+    "precision": 0.9444444444444444,
+    "recall": 0.85,
+    "f1": 0.8947368421052632,
+    "falseClear": 3,
+    "falseAccusation": 1,
+    "review": 5,
+    "reviewRate": 0.17857142857142858,
+    "safetyN": 0,
+    "safetyCaught": 0,
+    "falseSafety": 0,
+    "nonSafetyN": 28,
+    "medianMs": 10245,
+    "p95Ms": 24939,
+    "meanCalls": 1.2142857142857142,
+    "meanTokens": 6168.892857142857
+   },
+   "bench": {
+    "n": 36,
+    "tp": 22,
+    "fp": 1,
+    "fn": 2,
+    "tn": 11,
+    "precision": 0.9565217391304348,
+    "recall": 0.9166666666666666,
+    "f1": 0.9361702127659574,
+    "falseClear": 1,
+    "falseAccusation": 1,
+    "review": 10,
+    "reviewRate": 0.2777777777777778,
+    "safetyN": 6,
+    "safetyCaught": 5,
+    "falseSafety": 0,
+    "nonSafetyN": 30,
+    "medianMs": 19932,
+    "p95Ms": 109493,
+    "meanCalls": 1.3611111111111112,
+    "meanTokens": 6995.361111111111
+   },
+   "household": {
+    "n": 10,
+    "tp": 5,
+    "fp": 1,
+    "fn": 0,
+    "tn": 4,
+    "precision": 0.8333333333333334,
+    "recall": 1,
+    "f1": 0.9090909090909091,
+    "falseClear": 0,
+    "falseAccusation": 1,
+    "review": 3,
+    "reviewRate": 0.3,
+    "safetyN": 1,
+    "safetyCaught": 1,
+    "falseSafety": 1,
+    "nonSafetyN": 9,
+    "medianMs": 26006,
+    "p95Ms": 34226,
+    "meanCalls": 1.5,
+    "meanTokens": 9118
+   },
+   "safety": {
+    "n": 15,
+    "tp": 13,
+    "fp": 0,
+    "fn": 2,
+    "tn": 0,
+    "precision": 1,
+    "recall": 0.8666666666666667,
+    "f1": 0.9285714285714286,
+    "falseClear": 0,
+    "falseAccusation": 0,
+    "review": 7,
+    "reviewRate": 0.4666666666666667,
+    "safetyN": 15,
+    "safetyCaught": 13,
+    "falseSafety": 0,
+    "nonSafetyN": 0,
+    "medianMs": 19263,
+    "p95Ms": 30068,
+    "meanCalls": 1.9333333333333333,
+    "meanTokens": 10287.466666666667
+   },
+   "benchRegionRecall": 0.7878787878787878
+  },
+  {
+   "name": "gemini-3.1-pro-preview",
+   "members": [
+    "gemini-3.1-pro-preview"
+   ],
+   "rule": null,
+   "heldout-selection": {
+    "n": 20,
+    "tp": 13,
+    "fp": 1,
+    "fn": 1,
+    "tn": 5,
+    "precision": 0.9285714285714286,
+    "recall": 0.9285714285714286,
+    "f1": 0.9285714285714286,
+    "falseClear": 1,
+    "falseAccusation": 1,
+    "review": 0,
+    "reviewRate": 0,
+    "safetyN": 0,
+    "safetyCaught": 0,
+    "falseSafety": 0,
+    "nonSafetyN": 20,
+    "medianMs": 6988,
+    "p95Ms": 12265,
+    "meanCalls": 1,
+    "meanTokens": 2396.85
+   },
+   "heldout-confirmation": {
+    "n": 8,
+    "tp": 5,
+    "fp": 0,
+    "fn": 1,
+    "tn": 2,
+    "precision": 1,
+    "recall": 0.8333333333333334,
+    "f1": 0.9090909090909091,
+    "falseClear": 1,
+    "falseAccusation": 0,
+    "review": 0,
+    "reviewRate": 0,
+    "safetyN": 0,
+    "safetyCaught": 0,
+    "falseSafety": 0,
+    "nonSafetyN": 8,
+    "medianMs": 8400,
+    "p95Ms": 14602,
+    "meanCalls": 1,
+    "meanTokens": 2684.125
+   },
+   "heldout": {
+    "n": 28,
+    "tp": 18,
+    "fp": 1,
+    "fn": 2,
+    "tn": 7,
+    "precision": 0.9473684210526315,
+    "recall": 0.9,
+    "f1": 0.9230769230769231,
+    "falseClear": 2,
+    "falseAccusation": 1,
+    "review": 0,
+    "reviewRate": 0,
+    "safetyN": 0,
+    "safetyCaught": 0,
+    "falseSafety": 0,
+    "nonSafetyN": 28,
+    "medianMs": 7117,
+    "p95Ms": 12265,
+    "meanCalls": 1,
+    "meanTokens": 2478.9285714285716
+   },
+   "bench": {
+    "n": 36,
+    "tp": 22,
+    "fp": 0,
+    "fn": 2,
+    "tn": 12,
+    "precision": 1,
+    "recall": 0.9166666666666666,
+    "f1": 0.9565217391304348,
+    "falseClear": 1,
+    "falseAccusation": 0,
+    "review": 5,
+    "reviewRate": 0.1388888888888889,
+    "safetyN": 6,
+    "safetyCaught": 5,
+    "falseSafety": 0,
+    "nonSafetyN": 30,
+    "medianMs": 16278,
+    "p95Ms": 46447,
+    "meanCalls": 1.1388888888888888,
+    "meanTokens": 3009.6944444444443
+   },
+   "household": {
+    "n": 10,
+    "tp": 5,
+    "fp": 2,
+    "fn": 0,
+    "tn": 3,
+    "precision": 0.7142857142857143,
+    "recall": 1,
+    "f1": 0.8333333333333333,
+    "falseClear": 0,
+    "falseAccusation": 2,
+    "review": 1,
+    "reviewRate": 0.1,
+    "safetyN": 1,
+    "safetyCaught": 1,
+    "falseSafety": 1,
+    "nonSafetyN": 9,
+    "medianMs": 11652,
+    "p95Ms": 29772,
+    "meanCalls": 1.4,
+    "meanTokens": 4405.4
+   },
+   "safety": {
+    "n": 15,
+    "tp": 14,
+    "fp": 0,
+    "fn": 1,
+    "tn": 0,
+    "precision": 1,
+    "recall": 0.9333333333333333,
+    "f1": 0.9655172413793104,
+    "falseClear": 0,
+    "falseAccusation": 0,
+    "review": 4,
+    "reviewRate": 0.26666666666666666,
+    "safetyN": 15,
+    "safetyCaught": 14,
+    "falseSafety": 0,
+    "nonSafetyN": 0,
+    "medianMs": 15890,
+    "p95Ms": 41192,
+    "meanCalls": 1.9333333333333333,
+    "meanTokens": 5517.4
+   },
+   "benchRegionRecall": 0.8181818181818182,
+   "f1DiffSelection": {
+    "lo": 0,
+    "hi": 0.1404682274247493
+   }
+  },
+  {
+   "name": "gemini-helium AND gemini-3.1-pro-preview",
+   "members": [
+    "gemini-helium",
+    "gemini-3.1-pro-preview"
+   ],
+   "rule": "and",
+   "heldout-selection": {
+    "n": 20,
+    "tp": 12,
+    "fp": 1,
+    "fn": 2,
+    "tn": 5,
+    "precision": 0.9230769230769231,
+    "recall": 0.8571428571428571,
+    "f1": 0.888888888888889,
+    "falseClear": 1,
+    "falseAccusation": 1,
+    "review": 1,
+    "reviewRate": 0.05,
+    "safetyN": 0,
+    "safetyCaught": 0,
+    "falseSafety": 0,
+    "nonSafetyN": 20,
+    "medianMs": 10475,
+    "p95Ms": 25247,
+    "meanCalls": 2.15,
+    "meanTokens": 8428.45
+   },
+   "heldout-confirmation": {
+    "n": 8,
+    "tp": 5,
+    "fp": 0,
+    "fn": 1,
+    "tn": 2,
+    "precision": 1,
+    "recall": 0.8333333333333334,
+    "f1": 0.9090909090909091,
+    "falseClear": 1,
+    "falseAccusation": 0,
+    "review": 0,
+    "reviewRate": 0,
+    "safetyN": 0,
+    "safetyCaught": 0,
+    "falseSafety": 0,
+    "nonSafetyN": 8,
+    "medianMs": 11575,
+    "p95Ms": 23700,
+    "meanCalls": 2.375,
+    "meanTokens": 9196.25
+   },
+   "heldout": {
+    "n": 28,
+    "tp": 17,
+    "fp": 1,
+    "fn": 3,
+    "tn": 7,
+    "precision": 0.9444444444444444,
+    "recall": 0.85,
+    "f1": 0.8947368421052632,
+    "falseClear": 2,
+    "falseAccusation": 1,
+    "review": 1,
+    "reviewRate": 0.03571428571428571,
+    "safetyN": 0,
+    "safetyCaught": 0,
+    "falseSafety": 0,
+    "nonSafetyN": 28,
+    "medianMs": 11517,
+    "p95Ms": 24939,
+    "meanCalls": 2.2142857142857144,
+    "meanTokens": 8647.82142857143
+   },
+   "bench": {
+    "n": 36,
+    "tp": 23,
+    "fp": 0,
+    "fn": 1,
+    "tn": 12,
+    "precision": 1,
+    "recall": 0.9583333333333334,
+    "f1": 0.9787234042553191,
+    "falseClear": 1,
+    "falseAccusation": 0,
+    "review": 5,
+    "reviewRate": 0.1388888888888889,
+    "safetyN": 6,
+    "safetyCaught": 6,
+    "falseSafety": 0,
+    "nonSafetyN": 30,
+    "medianMs": 24312,
+    "p95Ms": 109493,
+    "meanCalls": 2.5,
+    "meanTokens": 10005.055555555555
+   },
+   "household": {
+    "n": 10,
+    "tp": 5,
+    "fp": 1,
+    "fn": 0,
+    "tn": 4,
+    "precision": 0.8333333333333334,
+    "recall": 1,
+    "f1": 0.9090909090909091,
+    "falseClear": 0,
+    "falseAccusation": 1,
+    "review": 2,
+    "reviewRate": 0.2,
+    "safetyN": 1,
+    "safetyCaught": 1,
+    "falseSafety": 1,
+    "nonSafetyN": 9,
+    "medianMs": 26006,
+    "p95Ms": 34226,
+    "meanCalls": 2.9,
+    "meanTokens": 13523.4
+   },
+   "safety": {
+    "n": 15,
+    "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "tn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "falseClear": 0,
+    "falseAccusation": 0,
+    "review": 0,
+    "reviewRate": 0,
+    "safetyN": 15,
+    "safetyCaught": 15,
+    "falseSafety": 0,
+    "nonSafetyN": 0,
+    "medianMs": 21918,
+    "p95Ms": 41192,
+    "meanCalls": 3.8666666666666667,
+    "meanTokens": 15804.866666666667
+   },
+   "benchRegionRecall": 0.8787878787878788,
+   "f1DiffSelection": {
+    "lo": 0,
+    "hi": 0
+   }
+  },
+  {
+   "name": "gemini-helium OR gemini-3.1-pro-preview",
+   "members": [
+    "gemini-helium",
+    "gemini-3.1-pro-preview"
+   ],
+   "rule": "or",
+   "heldout-selection": {
+    "n": 20,
+    "tp": 13,
+    "fp": 1,
+    "fn": 1,
+    "tn": 5,
+    "precision": 0.9285714285714286,
+    "recall": 0.9285714285714286,
+    "f1": 0.9285714285714286,
+    "falseClear": 1,
+    "falseAccusation": 1,
+    "review": 0,
+    "reviewRate": 0,
+    "safetyN": 0,
+    "safetyCaught": 0,
+    "falseSafety": 0,
+    "nonSafetyN": 20,
+    "medianMs": 10475,
+    "p95Ms": 25247,
+    "meanCalls": 2.15,
+    "meanTokens": 8428.45
+   },
+   "heldout-confirmation": {
+    "n": 8,
+    "tp": 5,
+    "fp": 0,
+    "fn": 1,
+    "tn": 2,
+    "precision": 1,
+    "recall": 0.8333333333333334,
+    "f1": 0.9090909090909091,
+    "falseClear": 1,
+    "falseAccusation": 0,
+    "review": 0,
+    "reviewRate": 0,
+    "safetyN": 0,
+    "safetyCaught": 0,
+    "falseSafety": 0,
+    "nonSafetyN": 8,
+    "medianMs": 11575,
+    "p95Ms": 23700,
+    "meanCalls": 2.375,
+    "meanTokens": 9196.25
+   },
+   "heldout": {
+    "n": 28,
+    "tp": 18,
+    "fp": 1,
+    "fn": 2,
+    "tn": 7,
+    "precision": 0.9473684210526315,
+    "recall": 0.9,
+    "f1": 0.9230769230769231,
+    "falseClear": 2,
+    "falseAccusation": 1,
+    "review": 0,
+    "reviewRate": 0,
+    "safetyN": 0,
+    "safetyCaught": 0,
+    "falseSafety": 0,
+    "nonSafetyN": 28,
+    "medianMs": 11517,
+    "p95Ms": 24939,
+    "meanCalls": 2.2142857142857144,
+    "meanTokens": 8647.82142857143
+   },
+   "bench": {
+    "n": 36,
+    "tp": 23,
+    "fp": 1,
+    "fn": 1,
+    "tn": 11,
+    "precision": 0.9583333333333334,
+    "recall": 0.9583333333333334,
+    "f1": 0.9583333333333334,
+    "falseClear": 1,
+    "falseAccusation": 1,
+    "review": 4,
+    "reviewRate": 0.1111111111111111,
+    "safetyN": 6,
+    "safetyCaught": 6,
+    "falseSafety": 0,
+    "nonSafetyN": 30,
+    "medianMs": 24312,
+    "p95Ms": 109493,
+    "meanCalls": 2.5,
+    "meanTokens": 10005.055555555555
+   },
+   "household": {
+    "n": 10,
+    "tp": 5,
+    "fp": 2,
+    "fn": 0,
+    "tn": 3,
+    "precision": 0.7142857142857143,
+    "recall": 1,
+    "f1": 0.8333333333333333,
+    "falseClear": 0,
+    "falseAccusation": 2,
+    "review": 1,
+    "reviewRate": 0.1,
+    "safetyN": 1,
+    "safetyCaught": 1,
+    "falseSafety": 1,
+    "nonSafetyN": 9,
+    "medianMs": 26006,
+    "p95Ms": 34226,
+    "meanCalls": 2.9,
+    "meanTokens": 13523.4
+   },
+   "safety": {
+    "n": 15,
+    "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "tn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "falseClear": 0,
+    "falseAccusation": 0,
+    "review": 0,
+    "reviewRate": 0,
+    "safetyN": 15,
+    "safetyCaught": 15,
+    "falseSafety": 0,
+    "nonSafetyN": 0,
+    "medianMs": 21918,
+    "p95Ms": 41192,
+    "meanCalls": 3.8666666666666667,
+    "meanTokens": 15804.866666666667
+   },
+   "benchRegionRecall": 0.8787878787878788,
+   "f1DiffSelection": {
+    "lo": 0,
+    "hi": 0.1404682274247493
+   }
+  }
+ ],
+ "errorOverlap": {
+  "gemini-helium": {
+   "gemini-helium": 1,
+   "gemini-3.1-pro-preview": 0.75
+  },
+  "gemini-3.1-pro-preview": {
+   "gemini-helium": 0.75,
+   "gemini-3.1-pro-preview": 1
+  }
+ },
+ "perPhoto": {
+  "tuw-01": {
+   "set": "bench",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "tuw-02": {
+   "set": "bench",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "review",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "tuw-03": {
+   "set": "bench",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "tuw-04": {
+   "set": "bench",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "tuw-05": {
+   "set": "bench",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "tuw-06": {
+   "set": "bench",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "tuw-07": {
+   "set": "bench",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "tuw-08": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "tuw-09": {
+   "set": "bench",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "tuw-10": {
+   "set": "bench",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "tuw-11": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "tuw-12": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "tuw-13": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "tuw-14": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "tuw-15": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "tuw-16": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "tuw-17": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "tuw-18": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "tuw-19": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "tuw-20": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "tuw-21": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "tuw-22": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "tuw-23": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "tuw-24": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "tuw-25": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "tuw-26": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "tuw-27": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "tuw-28": {
+   "set": "bench",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "review",
+   "gemini-3.1-pro-preview": "review"
+  },
+  "tuw-29": {
+   "set": "bench",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "review",
+   "gemini-3.1-pro-preview": "review"
+  },
+  "tuw-30": {
+   "set": "bench",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "review",
+   "gemini-3.1-pro-preview": "review"
+  },
+  "challenge-diapers-1": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": true,
+   "gemini-helium": "review",
+   "gemini-3.1-pro-preview": "SAFETY"
+  },
+  "challenge-diapers-2": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": true,
+   "gemini-helium": "SAFETY",
+   "gemini-3.1-pro-preview": "SAFETY"
+  },
+  "challenge-e-waste-1": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": true,
+   "gemini-helium": "SAFETY",
+   "gemini-3.1-pro-preview": "SAFETY"
+  },
+  "challenge-e-waste-3": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": true,
+   "gemini-helium": "SAFETY",
+   "gemini-3.1-pro-preview": "review"
+  },
+  "challenge-sanitary_napkin-1": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": true,
+   "gemini-helium": "SAFETY",
+   "gemini-3.1-pro-preview": "SAFETY"
+  },
+  "challenge-taco-battery": {
+   "set": "bench",
+   "contaminated": true,
+   "safety": true,
+   "gemini-helium": "SAFETY",
+   "gemini-3.1-pro-preview": "SAFETY"
+  },
+  "ft-validation-001": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-validation-002": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-validation-003": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-validation-004": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-validation-005": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-validation-006": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-validation-007": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-validation-008": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-validation-009": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-validation-010": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-validation-011": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-validation-012": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "ft-validation-013": {
+   "set": "heldout",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-validation-014": {
+   "set": "heldout",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "ft-validation-015": {
+   "set": "heldout",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "ft-validation-016": {
+   "set": "heldout",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "ft-validation-017": {
+   "set": "heldout",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "ft-validation-018": {
+   "set": "heldout",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "ft-validation-019": {
+   "set": "heldout",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "ft-validation-020": {
+   "set": "heldout",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "ft-test-001": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-test-002": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "ft-test-003": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-test-004": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-test-005": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-test-006": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-test-008": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "ft-test-009": {
+   "set": "heldout",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "hh-IMG_1752": {
+   "set": "household",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "SAFETY",
+   "gemini-3.1-pro-preview": "SAFETY"
+  },
+  "hh-IMG_1753": {
+   "set": "household",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "hh-trash1": {
+   "set": "household",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "review",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "hh-trash2": {
+   "set": "household",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "hh-diaper": {
+   "set": "household",
+   "contaminated": true,
+   "safety": true,
+   "gemini-helium": "SAFETY",
+   "gemini-3.1-pro-preview": "SAFETY"
+  },
+  "hh-web-packets": {
+   "set": "household",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "review",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "hh-web-mixed": {
+   "set": "household",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "hh-web-teacups": {
+   "set": "household",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "hh-web-wet": {
+   "set": "household",
+   "contaminated": false,
+   "safety": false,
+   "gemini-helium": "clear",
+   "gemini-3.1-pro-preview": "clear"
+  },
+  "hh-web-wet2": {
+   "set": "household",
+   "contaminated": true,
+   "safety": false,
+   "gemini-helium": "flag",
+   "gemini-3.1-pro-preview": "flag"
+  },
+  "safety-batteries-1945": {
+   "set": "safety",
+   "contaminated": true,
+   "safety": true,
+   "gemini-helium": "review",
+   "gemini-3.1-pro-preview": "SAFETY"
+  },
+  "safety-batteries-555": {
+   "set": "safety",
+   "contaminated": true,
+   "safety": true,
+   "gemini-helium": "SAFETY",
+   "gemini-3.1-pro-preview": "SAFETY"
+  },
+  "safety-diapers-1130": {
+   "set": "safety",
+   "contaminated": true,
+   "safety": true,
+   "gemini-helium": "SAFETY",
+   "gemini-3.1-pro-preview": "SAFETY"
+  },
+  "safety-diapers-552": {
+   "set": "safety",
+   "contaminated": true,
+   "safety": true,
+   "gemini-helium": "SAFETY",
+   "gemini-3.1-pro-preview": "SAFETY"
+  },
+  "safety-diapers-432": {
+   "set": "safety",
+   "contaminated": true,
+   "safety": true,
+   "gemini-helium": "SAFETY",
+   "gemini-3.1-pro-preview": "SAFETY"
+  },
+  "safety-sanitary_napkin-812": {
+   "set": "safety",
+   "contaminated": true,
+   "safety": true,
+   "gemini-helium": "SAFETY",
+   "gemini-3.1-pro-preview": "SAFETY"
+  },
+  "safety-e-waste-272": {
+   "set": "safety",
+   "contaminated": true,
+   "safety": true,
+   "gemini-helium": "SAFETY",
+   "gemini-3.1-pro-preview": "SAFETY"
+  },
+  "safety-e-waste-209": {
+   "set": "safety",
+   "contaminated": true,
+   "safety": true,
+   "gemini-helium": "SAFETY",
+   "gemini-3.1-pro-preview": "SAFETY"
+  }
+ }
+}

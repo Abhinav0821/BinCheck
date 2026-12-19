@@ -1,296 +1,507 @@
 "use client";
 
 import Link from "next/link";
+import { BenchmarkPanel } from "@/components/BenchmarkPanel";
 import { useEffect, useMemo, useState } from "react";
-import { Bar, BarChart, CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+  Legend,
+  Line,
+  LineChart,
+} from "recharts";
 import { useLang } from "@/components/LangProvider";
-import { STREAM_INFO } from "@/lib/rules";
+import { impactMetrics } from "@/lib/metrics";
+import { indiaDay, replayAudits, simulateAuditPolicies } from "@/lib/scheduler";
+import { inspectionStatus, isVerified, hasOpenSafetyAlert } from "@/lib/inspection";
 import type { ScanRecord } from "@/lib/store";
 
-const SERIES = "#257de0";
-const TARGET = 0.1; // 10% contamination: the level most composting and MRF operators accept
-
-function weekStart(iso: string) {
-  const d = new Date(iso);
-  const day = (d.getDay() + 6) % 7; // Monday = 0
-  d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() - day);
-  return d.toISOString().slice(0, 10);
-}
-
-const pct = (x: number) => `${Math.round(x * 100)}%`;
-
+const pct = (v: number | null) =>
+  v === null ? "—" : `${(v * 100).toFixed(1)}%`;
+const seconds = (v: number | null) =>
+  v === null ? "—" : `${(v / 1000).toFixed(1)}s`;
+const week = (iso: string) => {
+  const date = new Date(`${indiaDay(new Date(iso))}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
+  return date.toISOString().slice(0, 10);
+};
 export default function Dashboard() {
   const { t } = useLang();
-  const [scans, setScans] = useState<ScanRecord[] | null>(null);
-  const [society, setSociety] = useState<string>("");
-  const [showTable, setShowTable] = useState(false);
-
+  const [records, setRecords] = useState<ScanRecord[] | null>(null);
+  const [society, setSociety] = useState("");
+  const [dataset, setDataset] = useState<"live" | "sample">("live");
+  const [budget, setBudget] = useState(25);
+  const [error, setError] = useState("");
   useEffect(() => {
-    fetch("/api/scans")
-      .then((r) => r.json())
+    fetch("/api/scans", { cache: "no-store" })
+      .then((r) => {
+        if (!r.ok) throw new Error("Could not load inspections.");
+        return r.json();
+      })
       .then((data: ScanRecord[]) => {
-        setScans(data);
-        const counts = new Map<string, number>();
-        data.forEach((s) => counts.set(s.society, (counts.get(s.society) ?? 0) + 1));
-        setSociety([...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "");
-      });
+        setRecords(data);
+        const live = data.filter((s) => !s.demo);
+        setDataset(live.length ? "live" : "sample");
+        setSociety((live.length ? live : data)[0]?.society ?? "");
+      })
+      .catch((e) => setError(e.message));
   }, []);
-
-  const societies = useMemo(() => [...new Set((scans ?? []).map((s) => s.society))].sort(), [scans]);
-  const rows = useMemo(() => (scans ?? []).filter((s) => s.society === society), [scans, society]);
-
-  const stats = useMemo(() => {
-    const byWeek = new Map<string, { counted: number; wrong: number; bins: number }>();
-    const contaminants = new Map<string, { n: number; harm: number }>();
-    const byFlat = new Map<string, ScanRecord[]>();
-    let safety = 0;
+  const choices = useMemo(
+    () => [
+      ...new Set(
+        (records ?? [])
+          .filter((s) => !!s.demo === (dataset === "sample"))
+          .map((s) => s.society),
+      ),
+    ],
+    [records, dataset],
+  );
+  const selected = choices.includes(society) ? society : (choices[0] ?? "");
+  const rows = useMemo(
+    () =>
+      (records ?? []).filter(
+        (s) => s.society === selected && !!s.demo === (dataset === "sample"),
+      ),
+    [records, selected, dataset],
+  );
+  const stats = useMemo(() => impactMetrics(rows), [rows]);
+  const replay = useMemo(
+    () => replayAudits(rows, selected, budget),
+    [rows, selected, budget],
+  );
+  const weeks = useMemo(() => {
+    const group = new Map<string, ScanRecord[]>();
     for (const s of rows) {
-      const w = weekStart(s.createdAt);
-      const e = byWeek.get(w) ?? { counted: 0, wrong: 0, bins: 0 };
-      e.counted += s.score.itemsCounted;
-      e.wrong += s.score.itemsWrong;
-      e.bins += 1;
-      byWeek.set(w, e);
-      for (const it of s.items) {
-        if (!it.counted || !it.wrong) continue;
-        const key = it.label.toLowerCase();
-        const c = contaminants.get(key) ?? { n: 0, harm: 0 };
-        c.n += 1;
-        c.harm = Math.max(c.harm, it.harm);
-        contaminants.set(key, c);
-        if (it.harm === 3) safety += 1;
-      }
-      byFlat.set(s.flat, [...(byFlat.get(s.flat) ?? []), s]);
+      const key = week(s.createdAt);
+      group.set(key, [...(group.get(key) ?? []), s]);
     }
-    const weeks = [...byWeek.entries()]
+    return [...group.entries()]
       .sort(([a], [b]) => a.localeCompare(b))
-      .map(([week, e]) => ({
-        week,
-        label: new Date(week).toLocaleDateString("en-IN", { day: "numeric", month: "short" }),
-        rate: e.counted ? e.wrong / e.counted : 0,
-        bins: e.bins,
-      }));
-    const top = [...contaminants.entries()]
-      .sort((a, b) => b[1].n - a[1].n)
-      .slice(0, 8)
-      .map(([label, c]) => ({ label: label.charAt(0).toUpperCase() + label.slice(1), n: c.n, harm: c.harm }));
-    const flats = [...byFlat.entries()].map(([flat, list]) => {
-      const sorted = [...list].sort((a, b) => a.createdAt.localeCompare(b.createdAt));
-      const half = Math.max(1, Math.floor(sorted.length / 2));
-      const rate = (l: ScanRecord[]) => {
-        const c = l.reduce((s, x) => s + x.score.itemsCounted, 0);
-        return c ? l.reduce((s, x) => s + x.score.itemsWrong, 0) / c : 0;
-      };
-      const latest = sorted[sorted.length - 1];
-      return {
-        flat,
-        scans: sorted.length,
-        before: rate(sorted.slice(0, half)),
-        recent: rate(sorted.slice(-half)),
-        latest,
-      };
-    });
-    flats.sort((a, b) => b.recent - a.recent || a.flat.localeCompare(b.flat));
-    const clean = rows.filter((s) => s.score.itemsWrong === 0).length;
-    return { weeks, top, flats, safety, clean };
+      .map(([date, list]) => {
+        const m = impactMetrics(list);
+        return {
+          date: date.slice(5),
+          observed: m.observedRate === null ? null : m.observedRate * 100,
+          random: m.sampleRate === null ? null : m.sampleRate * 100,
+          verified: m.verified,
+        };
+      });
   }, [rows]);
-
-  if (!scans) return <p className="text-muted">{t("Loading…", "लोड हो रहा है…")}</p>;
-  if (scans.length === 0)
+  const simulation = useMemo(() => simulateAuditPolicies(budget), [budget]);
+  const followups = rows
+    .filter(
+      (s) =>
+        inspectionStatus(s) === "review" ||
+        s.items.some(
+          (i, index) => i.wrong && i.counted && !isVerified(s, index),
+        ),
+    )
+    .slice(0, 12);
+  const households = useMemo(() => {
+    const group = new Map<string, ScanRecord[]>();
+    for (const s of rows) group.set(s.flat, [...(group.get(s.flat) ?? []), s]);
+    return [...group.entries()]
+      .map(([flat, list]) => ({ flat, list, metrics: impactMetrics(list) }))
+      .sort(
+        (a, b) =>
+          b.metrics.unresolvedSafety - a.metrics.unresolvedSafety ||
+          b.metrics.repeatedMistakes - a.metrics.repeatedMistakes,
+      )
+      .slice(0, 20);
+  }, [rows]);
+  if (error)
     return (
-      <div className="space-y-3">
-        <h1 className="text-2xl font-semibold">{t("Society dashboard", "सोसाइटी डैशबोर्ड")}</h1>
-        <p className="text-muted">
-          {t("No scans yet.", "अभी कोई स्कैन नहीं।")}{" "}
-          <Link href="/" className="text-brand underline">
-            {t("Check the first bin", "पहला बिन जाँचें")}
-          </Link>
-          {t(", or run `npm run seed` to load sample data.", ", या सैंपल डेटा के लिए `npm run seed` चलाएँ।")}
-        </p>
-      </div>
+      <p role="alert" className="text-signal">
+        {error}
+      </p>
     );
-
-  const first = stats.weeks[0];
-  const last = stats.weeks[stats.weeks.length - 1];
-  const demoShare = rows.filter((r) => r.demo).length / Math.max(rows.length, 1);
-
+  if (!records)
+    return (
+      <p className="text-muted">
+        {t("Loading impact data…", "डेटा लोड हो रहा है…")}
+      </p>
+    );
+  const comparison = [
+    {
+      name: t("Contaminants", "मिलावट"),
+      adaptive: replay.adaptive,
+      random: Math.round(replay.random * 10) / 10,
+    },
+    {
+      name: t("Harm points", "हानि अंक"),
+      adaptive: replay.adaptiveHarm,
+      random: Math.round(replay.randomHarm * 10) / 10,
+    },
+    {
+      name: t("Safety risks", "सुरक्षा खतरे"),
+      adaptive: replay.adaptiveSafety,
+      random: Math.round(replay.randomSafety * 10) / 10,
+    },
+  ];
   return (
-    <div className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+    <div className="space-y-7">
+      <header className="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-8">
         <div>
-          <h1 className="text-2xl font-semibold">{t("Society dashboard", "सोसाइटी डैशबोर्ड")}</h1>
-          <p className="text-sm text-muted">
-            {t("Contamination rate = share of counted items found in the wrong bin.", "मिलावट दर = गिनी गई चीज़ों में से कितनी गलत बिन में मिलीं।")}
+          <p className="eyebrow">{dataset === "sample" ? t("Sample / simulation", "सैंपल / सिमुलेशन") : t("Live audits", "वास्तविक जाँच")}</p>
+          <h1 className="mt-3 text-[2.75rem] sm:text-6xl">
+            {t("Prevention & impact", "रोकथाम और प्रभाव")}
+          </h1>
+          <p className="mt-2 text-muted">
+            {t(
+              "Track confirmed corrective action, risk and inspection efficiency.",
+              "सुधार, जोखिम और जाँच क्षमता मापें।",
+            )}
           </p>
         </div>
-        <select
-          value={society}
-          onChange={(e) => setSociety(e.target.value)}
-          className="rounded-md border border-line bg-card px-3 py-2 text-sm"
-          aria-label={t("Society", "सोसाइटी")}
-        >
-          {societies.map((s) => (
-            <option key={s}>{s}</option>
-          ))}
-        </select>
-      </div>
-
-      {demoShare > 0 && (
-        <p className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">
+        <div className="flex gap-2 flex-wrap">
+          <select
+            aria-label="Dataset"
+            className="h-10 cursor-pointer rounded-md border border-line-strong bg-card px-3 pr-8 text-sm"
+            value={dataset}
+            onChange={(e) => setDataset(e.target.value as "live" | "sample")}
+          >
+            <option value="live">{t("Live audits", "वास्तविक जाँच")}</option>
+            <option value="sample">
+              {t("Sample / simulation", "सैंपल / सिमुलेशन")}
+            </option>
+          </select>
+          <select
+            aria-label="Society"
+            className="h-10 cursor-pointer rounded-md border border-line-strong bg-card px-3 pr-8 text-sm"
+            value={selected}
+            onChange={(e) => setSociety(e.target.value)}
+          >
+            {choices.map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
+          {selected && (
+            <Link href={`/report?society=${encodeURIComponent(selected)}`} className="secondary h-10 min-h-0">
+              {t("Society report")}
+            </Link>
+          )}
+        </div>
+      </header>
+      {dataset === "sample" && (
+        <p className="flex items-start gap-3 border-l-2 border-ochre pl-4 text-sm text-muted">
           {t(
-            `${Math.round(demoShare * 100)}% of the records shown are generated sample data, included to demonstrate the trend views. Real scans appear alongside them.`,
-            `दिखाए गए ${Math.round(demoShare * 100)}% रिकॉर्ड सैंपल डेटा हैं, ताकि ट्रेंड दिखाया जा सके। असली स्कैन भी साथ में दिखते हैं।`,
+            "Demonstration data and historical replay. These figures do not establish real-world impact.",
+            "सैंपल और सिमुलेशन के आँकड़े वास्तविक प्रभाव का प्रमाण नहीं हैं।",
           )}
         </p>
       )}
-
-      <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Tile label={t("Bins checked", "जाँचे गए बिन")} value={rows.length.toLocaleString("en-IN")} />
+      {!rows.length && (
+        <div className="panel p-5">
+          <p>
+            {t(
+              "No inspections for this dataset yet.",
+              "इस डेटा में अभी जाँच नहीं है।",
+            )}
+          </p>
+          <Link href="/" className="text-brand underline">
+            {t("Start collection", "संग्रह शुरू करें")}
+          </Link>
+        </div>
+      )}
+      <div className="figures">
         <Tile
-          label={t("Contamination, latest week", "मिलावट, पिछला हफ़्ता")}
-          value={last ? pct(last.rate) : "—"}
-          note={
-            first && last && first !== last
-              ? t(`from ${pct(first.rate)} in week 1`, `पहले हफ़्ते ${pct(first.rate)} से`)
-              : undefined
-          }
+          label={t("Contaminants identified", "गलत चीज़ें")}
+          value={stats.contaminants.toString()}
+          note={`${rows.length} ${t("inspections", "जाँच")}`}
         />
-        <Tile label={t("Perfectly sorted bins", "पूरी तरह सही बिन")} value={pct(stats.clean / Math.max(rows.length, 1))} />
-        <Tile label={t("Safety-risk items caught", "पकड़ी गई खतरनाक चीज़ें")} value={String(stats.safety)} note={t("batteries, sharps, diapers…", "बैटरी, सुई, डायपर…")} />
-      </section>
-
-      <section className="grid gap-6 lg:grid-cols-2">
-        <Card title={t("Contamination rate by week", "हर हफ़्ते मिलावट दर")} subtitle={t(`Dashed line: ${pct(TARGET)} target`, `डैश लाइन: ${pct(TARGET)} लक्ष्य`)}>
-          <ResponsiveContainer width="100%" height={240}>
-            <LineChart data={stats.weeks} margin={{ top: 10, right: 16, bottom: 0, left: -12 }}>
-              <CartesianGrid stroke="#eceee9" vertical={false} />
-              <XAxis dataKey="label" tick={{ fontSize: 12, fill: "#5f665c" }} tickLine={false} axisLine={{ stroke: "#d4d8d0" }} />
-              <YAxis tickFormatter={pct} ticks={[0, 0.1, 0.2, 0.3, 0.4, 0.5].filter((v) => v <= Math.max(0.3, Math.ceil(Math.max(...stats.weeks.map((w) => w.rate)) * 10) / 10))} domain={[0, "dataMax"]} allowDataOverflow={false} tick={{ fontSize: 12, fill: "#5f665c" }} tickLine={false} axisLine={false} />
-              <ReferenceLine y={TARGET} stroke="#9ca3af" strokeDasharray="4 4" />
-              <Tooltip
-                formatter={(v) => [pct(Number(v)), t("Contamination", "मिलावट")]}
-                labelFormatter={(l, p) => `${t("Week of", "हफ़्ता")} ${l} · ${p?.[0]?.payload?.bins ?? 0} ${t("bins", "बिन")}`}
-                contentStyle={{ borderRadius: 8, borderColor: "#e2e5df", fontSize: 13 }}
+        <Tile
+          label={t("Verified diversions", "सुधार की पुष्टि")}
+          value={stats.verified.toString()}
+          note={t("Collector-attested", "कर्मचारी द्वारा पुष्टि")}
+        />
+        <Tile
+          label={t("Open safety alerts", "सुरक्षा खतरे बाकी")}
+          value={String(stats.unresolvedSafety)}
+          note={`${stats.verifiedSafety} ${t("resolved", "हल")}`}
+        />
+        <Tile
+          label={t("Correction success", "सुधार दर")}
+          value={pct(stats.success)}
+          note={`${stats.reported} ${t("resident-reported", "निवासी द्वारा सूचित")}`}
+        />
+        <Tile
+          label={t("Visible contamination", "दिख रही मिलावट")}
+          value={pct(stats.observedRate)}
+          note={`${stats.validSize} ${t("review-complete audits", "पूर्ण जाँच")}`}
+        />
+        <Tile
+          label={t("Random sample contamination", "यादृच्छिक नमूना मिलावट")}
+          value={pct(stats.sampleRate)}
+          note={`${stats.sampleSize} ${t("random audits", "यादृच्छिक जाँच")}`}
+        />
+        <Tile
+          label={t("Measured mass contamination", "वजन से मिलावट")}
+          value={pct(stats.weightRate)}
+          note={`${stats.weightAudits} ${t("weighed audits", "वजन जाँच")}`}
+        />
+        <Tile
+          label={t("Review required", "समीक्षा ज़रूरी")}
+          value={String(stats.reviewRequired)}
+          note={`${stats.repeatedMistakes} ${t("repeated household/stream mistakes", "बार-बार गलतियाँ")}`}
+        />
+      </div>
+      <section className="grid gap-5 lg:grid-cols-2">
+        <article className="panel p-5 space-y-3">
+          <h2 className="display text-3xl">
+            {t("Contamination trends", "मिलावट का रुझान")}
+          </h2>
+          <p className="text-xs text-muted">
+            {t(
+              "Visible item counts, weekly. Random sample is the more representative estimate; incomplete inspections are excluded.",
+              "साप्ताहिक दिख रही चीज़ें। यादृच्छिक नमूना अधिक प्रतिनिधि है।",
+            )}
+          </p>
+          <ResponsiveContainer width="100%" height={260}>
+            <LineChart data={weeks}>
+              <CartesianGrid stroke="var(--line)" vertical={false} />
+              <XAxis dataKey="date" fontSize={11} tick={{ fill: "var(--muted)" }} stroke="var(--line-strong)" tickLine={false} />
+              <YAxis unit="%" fontSize={11} tick={{ fill: "var(--muted)" }} stroke="var(--line-strong)" tickLine={false} />
+              <Tooltip formatter={(v) => `${Number(v).toFixed(1)}%`} contentStyle={TOOLTIP} cursor={{ fill: "var(--card-2)", stroke: "var(--line-strong)" }} />
+              <Legend iconType="circle" iconSize={8} formatter={(v) => <span style={{ color: "var(--muted)", fontSize: 12 }}>{v}</span>} />
+              <Line
+                type="monotone"
+                dataKey="observed"
+                name={t("All valid audits", "सभी जाँच")}
+                stroke="var(--muted)"
+                strokeWidth={2}
+                connectNulls={false}
+                isAnimationActive={false}
               />
-              <Line isAnimationActive={false} type="monotone" dataKey="rate" stroke={SERIES} strokeWidth={2} dot={{ r: 4, fill: SERIES, stroke: "#fff", strokeWidth: 2 }} activeDot={{ r: 6 }} />
+              <Line
+                type="monotone"
+                dataKey="random"
+                name={t("Random audits", "यादृच्छिक जाँच")}
+                stroke="var(--brand)"
+                strokeWidth={3}
+                connectNulls={false}
+                isAnimationActive={false}
+              />
             </LineChart>
           </ResponsiveContainer>
-        </Card>
-
-        <Card title={t("Most common wrong items", "सबसे आम गलत चीज़ें")} subtitle={t("Count of times found in the wrong bin", "कितनी बार गलत बिन में मिलीं")}>
-          <ResponsiveContainer width="100%" height={240}>
-            <BarChart data={stats.top} layout="vertical" margin={{ top: 0, right: 24, bottom: 0, left: 8 }} barCategoryGap={4}>
-              <CartesianGrid stroke="#eceee9" horizontal={false} />
-              <XAxis type="number" allowDecimals={false} tick={{ fontSize: 12, fill: "#5f665c" }} tickLine={false} axisLine={false} />
-              <YAxis type="category" dataKey="label" width={130} tick={{ fontSize: 12, fill: "#1b1f1a" }} tickLine={false} axisLine={false} />
-              <Tooltip
-                cursor={{ fill: "rgba(0,0,0,.04)" }}
-                formatter={(v, _n, p) => [`${v}× · ${p.payload.harm === 3 ? t("safety risk", "सुरक्षा खतरा") : t("contaminant", "मिलावट")}`, t("Found", "मिला")]}
-                contentStyle={{ borderRadius: 8, borderColor: "#e2e5df", fontSize: 13 }}
+        </article>
+        <article className="panel p-5 space-y-3">
+          <div className="flex justify-between gap-2 items-start">
+            <div>
+              <h2 className="display text-3xl">
+                {t("Adaptive vs random", "अनुकूली बनाम यादृच्छिक")}
+              </h2>
+              <p className="text-xs text-muted">
+                {t(
+                  "Historical replay, same inspection budget",
+                  "समान जाँच सीमा, ऐतिहासिक सिमुलेशन",
+                )}
+              </p>
+            </div>
+            <label className="text-xs text-muted">
+              {t("Daily budget", "दैनिक सीमा")}
+              <input
+                className="field w-20"
+                type="number"
+                min={1}
+                max={25}
+                value={budget}
+                onChange={(e) =>
+                  setBudget(
+                    Math.max(1, Math.min(25, Number(e.target.value) || 1)),
+                  )
+                }
               />
-              <Bar isAnimationActive={false} dataKey="n" fill={SERIES} radius={[0, 4, 4, 0]} />
+            </label>
+          </div>
+          <ResponsiveContainer width="100%" height={230}>
+            <BarChart data={comparison} barGap={4}>
+              <CartesianGrid stroke="var(--line)" vertical={false} />
+              <XAxis dataKey="name" fontSize={11} tick={{ fill: "var(--muted)" }} stroke="var(--line-strong)" tickLine={false} />
+              <YAxis fontSize={11} tick={{ fill: "var(--muted)" }} stroke="var(--line-strong)" tickLine={false} />
+              <Tooltip contentStyle={TOOLTIP} cursor={{ fill: "var(--card-2)", stroke: "var(--line-strong)" }} />
+              <Legend iconType="circle" iconSize={8} formatter={(v) => <span style={{ color: "var(--muted)", fontSize: 12 }}>{v}</span>} />
+              <Bar
+                dataKey="adaptive"
+                name={t("Adaptive", "अनुकूली")}
+                fill="var(--brand)"
+                radius={[5, 5, 0, 0]}
+                isAnimationActive={false}
+              />
+              <Bar
+                dataKey="random"
+                name={t("Uniform random (expected)", "यादृच्छिक (अनुमान)")}
+                fill="var(--line-strong)"
+                radius={[5, 5, 0, 0]}
+                isAnimationActive={false}
+              />
             </BarChart>
           </ResponsiveContainer>
-        </Card>
+          <p className="text-xs text-muted">
+            {replay.inspections}{" "}
+            {t("matched inspection slots across", "समान जाँच स्लॉट")}{" "}
+            {replay.days}{" "}
+            {t(
+              "days. Uses only preceding days as history and restricts comparison to observed households; excludes incomplete audits. This is a replay of detections, not prevention.",
+              "दिन। केवल पहले का इतिहास और देखे गए घर शामिल हैं।",
+            )}
+          </p>
+        </article>
       </section>
-
-      <button onClick={() => setShowTable((v) => !v)} className="text-sm font-medium text-brand">
-        {showTable ? "▾" : "▸"} {t("Show chart data as a table", "चार्ट का डेटा तालिका में देखें")}
-      </button>
-      {showTable && (
-        <table className="w-full max-w-md text-sm">
-          <thead>
-            <tr className="text-left text-muted">
-              <th className="py-1">{t("Week of", "हफ़्ता")}</th>
-              <th>{t("Bins", "बिन")}</th>
-              <th>{t("Contamination", "मिलावट")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {stats.weeks.map((w) => (
-              <tr key={w.week} className="border-t border-line tabular-nums">
-                <td className="py-1">{w.label}</td>
-                <td>{w.bins}</td>
-                <td>{pct(w.rate)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">{t("Households", "घर")}</h2>
-        <p className="text-sm text-muted">
+      <section className="panel p-5 space-y-3">
+        <div className="flex flex-wrap justify-between gap-2">
+          <div>
+            <h2 className="display text-3xl">
+              {t("200-household policy simulation", "200 घरों की सिमुलेशन")}
+            </h2>
+            <p className="text-sm text-muted">
+              {simulation.days} {t("simulated days", "सिमुलेशन दिन")} ·{" "}
+              {simulation.slots}{" "}
+              {t("equal slots per policy", "समान जाँच स्लॉट")}
+            </p>
+          </div>
+          <span className="eyebrow self-start rounded-sm border border-ochre/40 px-2 py-1 text-ochre">
+            {t("Synthetic outcomes", "कृत्रिम परिणाम")}
+          </span>
+        </div>
+        <div className="figures md:!grid-cols-2">
+          <Tile
+            label={t("Adaptive contaminants found", "अनुकूली मिलावट")}
+            value={String(simulation.adaptive)}
+            note={`${simulation.adaptiveSafety} ${t("safety incidents", "सुरक्षा खतरे")}`}
+          />
+          <Tile
+            label={t("Random contaminants found", "यादृच्छिक मिलावट")}
+            value={String(simulation.uniform)}
+            note={`${simulation.uniformSafety} ${t("safety incidents", "सुरक्षा खतरे")}`}
+          />
+        </div>
+        <p className="text-xs text-muted">
           {t(
-            "Sorted by recent contamination, so the collector knows whose door to knock on first. Compare the first half of a household's scans with the second.",
-            "हाल की मिलावट के हिसाब से क्रम, ताकि पता रहे पहले किसके यहाँ जाना है।",
+            "Both policies inspect the same number of households on identical generated daily outcomes. The adaptive scheduler learns only from its own past inspections. Assumed stationary household risks; this is a simulation, not observed waste diversion.",
+            "समान कृत्रिम परिणाम और समान जाँच बजट। प्रत्येक नीति केवल अपनी पिछली जाँच से सीखती है।",
           )}
         </p>
-        <div className="overflow-x-auto rounded-xl border border-line bg-card">
-          <table className="w-full text-sm">
-            <thead className="text-left text-muted">
-              <tr>
-                <th className="p-3">{t("Flat", "फ्लैट")}</th>
-                <th className="p-3">{t("Scans", "स्कैन")}</th>
-                <th className="p-3">{t("Earlier", "पहले")}</th>
-                <th className="p-3">{t("Recent", "हाल में")}</th>
-                <th className="p-3">{t("Latest bin", "आखिरी बिन")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {stats.flats.slice(0, 25).map((f) => {
-                const better = f.recent < f.before - 0.02;
-                const worse = f.recent > f.before + 0.02;
-                return (
-                  <tr key={f.flat} className="border-t border-line tabular-nums">
-                    <td className="p-3 font-medium">{f.flat}</td>
-                    <td className="p-3">{f.scans}</td>
-                    <td className="p-3">{pct(f.before)}</td>
-                    <td className="p-3">
-                      {pct(f.recent)}{" "}
-                      <span className={better ? "text-green-700" : worse ? "text-red-700" : "text-muted"}>
-                        {better ? `▼ ${t("better", "बेहतर")}` : worse ? `▲ ${t("worse", "खराब")}` : "→"}
-                      </span>
-                    </td>
-                    <td className="p-3">
-                      {f.latest.demo ? (
-                        <span className="text-muted">
-                          {f.latest.score.grade} · {t(STREAM_INFO[f.latest.declared].name, STREAM_INFO[f.latest.declared].nameHi)}
-                        </span>
-                      ) : (
-                        <Link href={`/scan/${f.latest.id}`} className="text-brand underline">
-                          {f.latest.score.grade} · {t(STREAM_INFO[f.latest.declared].name, STREAM_INFO[f.latest.declared].nameHi)}
-                        </Link>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+      </section>
+      <BenchmarkPanel />
+      <section>
+        <h2 className="display mb-4 text-3xl">
+          {t("Operational performance", "कार्य क्षमता")}
+        </h2>
+        <div className="figures">
+          <Tile
+            label={t("Median capture interaction", "मध्य फोटो समय")}
+            value={seconds(stats.interactionMedian)}
+            note={`${stats.interactionCount} ${t("measured captures", "फोटो")}`}
+          />
+          <Tile
+            label={t("AI latency median / P95", "AI मध्य / P95 समय")}
+            value={`${seconds(stats.medianLatency)} / ${seconds(stats.p95Latency)}`}
+            note={`${stats.latencyCount} ${t("measured audits", "जाँच")}`}
+          />
+          <Tile
+            label={t("Estimated cost per audit", "प्रति जाँच अनुमानित खर्च")}
+            value={
+              stats.meanCost === null ? t("Unavailable", "उपलब्ध नहीं") : `$${stats.meanCost.toFixed(4)}`
+            }
+            note={stats.meanCost === null ? t("Provider pricing unavailable", "प्रदाता की कीमत उपलब्ध नहीं") : `${stats.costCount} ${t("priced audits", "लागत जाँच")} · ${t("List-rate estimate", "सूची दर अनुमान")}`}
+          />
+          <Tile
+            label={t("Mean AI tokens per audit", "प्रति जाँच औसत AI टोकन")}
+            value={stats.meanTokens === null ? "—" : stats.meanTokens.toLocaleString()}
+            note={`${stats.tokenCount} ${t("measured audits", "जाँच")}`}
+          />
+          <Tile
+            label={t("Contaminants per inspection", "प्रति जाँच गलत चीज़ें")}
+            value={stats.yield === null ? "—" : stats.yield.toFixed(2)}
+          />
         </div>
       </section>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <section className="panel p-5">
+          <h2 className="display mb-4 text-3xl">
+            {t("Follow-up required", "फिर जाँच ज़रूरी")}
+          </h2>
+          {!followups.length && (
+            <p className="text-muted text-sm">
+              {t("No open follow-ups", "कोई बाकी नहीं")}
+            </p>
+          )}
+          {followups.map((s) => (
+            <Link
+              className="flex justify-between gap-3 py-3 border-b last:border-0 border-line text-sm"
+              href={`/scan/${s.id}`}
+              key={s.id}
+            >
+              <span className="font-semibold">
+                {s.flat} · {new Date(s.createdAt).toLocaleDateString("en-IN")}
+              </span>
+              <span className="text-brand">
+                {inspectionStatus(s) === "review"
+                  ? `${t("Review", "समीक्षा")}${hasOpenSafetyAlert(s) ? ` · ${t("Safety alert")}` : ""}`
+                  : `${s.score.itemsWrong} ${t("contaminants", "गलत चीज़ें")}`}{" "}
+                →
+              </span>
+            </Link>
+          ))}
+        </section>
+        <section className="panel p-5">
+          <h2 className="display mb-4 text-3xl">
+            {t("Household patterns", "घर की गलतियाँ")}
+          </h2>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left text-muted">
+                  <th>{t("Flat", "फ्लैट")}</th>
+                  <th>{t("Audits", "जाँच")}</th>
+                  <th>{t("Repeat types", "दोहराव")}</th>
+                  <th>{t("Open risks", "खतरे")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {households.map((h) => (
+                  <tr key={h.flat} className="border-t border-line">
+                    <td className="py-2 font-semibold">{h.flat}</td>
+                    <td>{h.list.length}</td>
+                    <td>{h.metrics.repeatedMistakes}</td>
+                    <td>{h.metrics.unresolvedSafety}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
+function Tile({
+  label,
+  value,
+  note,
+}: {
+  label: string;
+  value: string;
+  note?: string;
+}) {
+  return (
+    <div className="px-5 py-5">
+      <p className="eyebrow">{label}</p>
+      <p className="display mt-3 text-[2.5rem] leading-none">{value}</p>
+      {note && <p className="mt-2 text-xs text-muted">{note}</p>}
     </div>
   );
 }
 
-function Tile({ label, value, note }: { label: string; value: string; note?: string }) {
-  return (
-    <div className="rounded-xl border border-line bg-card p-4">
-      <p className="text-xs text-muted">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tabular-nums">{value}</p>
-      {note && <p className="text-xs text-muted">{note}</p>}
-    </div>
-  );
-}
-
-function Card({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
-  return (
-    <div className="rounded-xl border border-line bg-card p-4">
-      <h3 className="font-medium">{title}</h3>
-      {subtitle && <p className="mb-2 text-xs text-muted">{subtitle}</p>}
-      {children}
-    </div>
-  );
-}
+const TOOLTIP = {
+  background: "var(--card)",
+  border: "1px solid var(--line-strong)",
+  borderRadius: 12,
+  color: "var(--foreground)",
+  fontSize: 12,
+};

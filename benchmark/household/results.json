@@ -1,0 +1,944 @@
+[
+  {
+    "file": "IMG_1752.jpg",
+    "declared": "wet",
+    "status": "review",
+    "score": {
+      "itemsCounted": 10,
+      "itemsWrong": 7,
+      "contaminationRate": 0.7,
+      "harmPoints": 15,
+      "score": null,
+      "grade": "R",
+      "worst": 3
+    },
+    "ms": 32296,
+    "items": [
+      {
+        "label": "Dark plastic pouch",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "Chocolate cardboard box",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "Foil wrapper",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "Orange snack wrapper",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "Brown paper bag",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "Used tea leaves",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "Garlic peels",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "Used cotton swab",
+        "belongs_to": "sanitary",
+        "wrong": true,
+        "condition": "unwrapped",
+        "needsReview": false
+      },
+      {
+        "label": "Candy wrapper",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "Onion peel",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "Crumpled tissue paper",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "unknown",
+        "needsReview": true
+      }
+    ],
+    "summary": "Your wet waste bin has tea leaves and peels, which belong here, but it also contains several dry wrappers, a cardboard box, a brown paper bag, and a used cotton swab. Moving those out will help keep your wet waste clean for composting.",
+    "telemetry": {
+      "latencyMs": 32296,
+      "calls": 2,
+      "verification": "completed",
+      "cropUsed": true,
+      "inputTokens": 6312,
+      "outputTokens": 8454,
+      "estimatedCostUsd": null
+    }
+  },
+  {
+    "file": "IMG_1753.jpg",
+    "declared": "wet",
+    "status": "correction",
+    "score": {
+      "itemsCounted": 2,
+      "itemsWrong": 1,
+      "contaminationRate": 0.5,
+      "harmPoints": 2,
+      "score": 33,
+      "grade": "D",
+      "worst": 2
+    },
+    "ms": 7283,
+    "items": [
+      {
+        "label": "pea pods",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "paper receipt",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "clean",
+        "needsReview": false
+      }
+    ],
+    "summary": "Good job putting the pea pods in the wet bin! Please move the paper receipt to the dry waste bin.",
+    "telemetry": {
+      "latencyMs": 7283,
+      "calls": 1,
+      "verification": "skipped",
+      "cropUsed": false,
+      "inputTokens": 2542,
+      "outputTokens": 963,
+      "estimatedCostUsd": null
+    }
+  },
+  {
+    "file": "trash1.png",
+    "declared": "dry",
+    "status": "correction",
+    "score": {
+      "itemsCounted": 4,
+      "itemsWrong": 2,
+      "contaminationRate": 0.5,
+      "harmPoints": 4,
+      "score": 33,
+      "grade": "D",
+      "worst": 2
+    },
+    "ms": 20338,
+    "items": [
+      {
+        "label": "clear plastic container",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "yellow plastic tray",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "plastic bottle with blue cap",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "plastic bottle with grey cap",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      }
+    ],
+    "summary": "Great job! Everything visible is plastic and belongs in the dry waste bin. Just make sure to empty and quickly rinse any bottles with leftover residue.",
+    "telemetry": {
+      "latencyMs": 20338,
+      "calls": 2,
+      "verification": "completed",
+      "cropUsed": true,
+      "inputTokens": 6271,
+      "outputTokens": 4741,
+      "estimatedCostUsd": null
+    }
+  },
+  {
+    "file": "trash2.png",
+    "declared": "wet",
+    "status": "clear",
+    "score": {
+      "itemsCounted": 13,
+      "itemsWrong": 0,
+      "contaminationRate": 0,
+      "harmPoints": 0,
+      "score": 100,
+      "grade": "A",
+      "worst": 0
+    },
+    "ms": 10622,
+    "items": [
+      {
+        "label": "apple core",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "yellow banana peel",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "brown banana peel",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "eggshell",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "eggshell",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "eggshell",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "eggshell",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "eggshell",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "eggshell",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "potato peels",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "potato peel",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "green vegetable stems",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "potato scraps",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      }
+    ],
+    "summary": "Great job! Everything visible in this bin is organic kitchen waste like banana peels, eggshells, potato scraps, and a fruit core, so it all belongs in the wet waste bin.",
+    "telemetry": {
+      "latencyMs": 10622,
+      "calls": 1,
+      "verification": "skipped",
+      "cropUsed": false,
+      "inputTokens": 2535,
+      "outputTokens": 3175,
+      "estimatedCostUsd": null
+    }
+  },
+  {
+    "file": "trash_with_Diaper.png",
+    "declared": "wet",
+    "status": "review",
+    "score": {
+      "itemsCounted": 5,
+      "itemsWrong": 4,
+      "contaminationRate": 0.8,
+      "harmPoints": 9,
+      "score": null,
+      "grade": "R",
+      "worst": 3
+    },
+    "ms": 28335,
+    "items": [
+      {
+        "label": "used baby diaper",
+        "belongs_to": "sanitary",
+        "wrong": true,
+        "condition": "unwrapped",
+        "needsReview": false
+      },
+      {
+        "label": "plastic bottle with yellow label",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "white plastic bag",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "unknown",
+        "needsReview": false
+      },
+      {
+        "label": "food scraps",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "white tissue paper",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "soiled paper scrap",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": true
+      }
+    ],
+    "summary": "Only the food scraps belong in your wet waste bin. The diaper should go into sanitary waste, and the plastic bag, bottle, and papers belong in dry waste.",
+    "telemetry": {
+      "latencyMs": 28335,
+      "calls": 2,
+      "verification": "completed",
+      "cropUsed": true,
+      "inputTokens": 6294,
+      "outputTokens": 6541,
+      "estimatedCostUsd": null
+    }
+  },
+  {
+    "file": "Screenshot 2026-12-19 at 1,42,21 PM-Picsart-AiImageEnhancer.png",
+    "declared": "dry",
+    "status": "review",
+    "score": {
+      "itemsCounted": 12,
+      "itemsWrong": 2,
+      "contaminationRate": 0.16666666666666666,
+      "harmPoints": 4,
+      "score": null,
+      "grade": "R",
+      "worst": 2
+    },
+    "ms": 26251,
+    "items": [
+      {
+        "label": "Milo drink pouch",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "green plastic wrapper",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "red and yellow packaging box",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "long red and gold wrapper",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "red and gold strip wrapper",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "blue and red wrapper strip",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": true
+      },
+      {
+        "label": "blue and white pouch",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "green plastic packet",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "printed light blue pouch",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "printed snack wrapper",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "clear plastic bottle",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "pinkish plastic container",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "beige food tray",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "white and blue scrap",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "unknown",
+        "needsReview": true
+      },
+      {
+        "label": "assorted plastic wrappers",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "unknown",
+        "needsReview": true
+      }
+    ],
+    "summary": "Good job, everything visible in this bin is dry waste like plastic wrappers, pouches, a bottle, and a tray. Just make sure any food-soiled containers are emptied and rinsed before putting them in dry waste.",
+    "telemetry": {
+      "latencyMs": 26251,
+      "calls": 2,
+      "verification": "completed",
+      "cropUsed": true,
+      "inputTokens": 6355,
+      "outputTokens": 6537,
+      "estimatedCostUsd": null
+    }
+  },
+  {
+    "file": "Screenshot 2026-12-19 at 1.43.31 PM.png",
+    "declared": "wet",
+    "status": "correction",
+    "score": {
+      "itemsCounted": 15,
+      "itemsWrong": 10,
+      "contaminationRate": 0.6666666666666666,
+      "harmPoints": 20,
+      "score": 20,
+      "grade": "F",
+      "worst": 2
+    },
+    "ms": 15567,
+    "items": [
+      {
+        "label": "cardboard tube",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "red plastic wrapper",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "red plastic wrapper piece",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "printed plastic packet",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "crumpled tissue paper",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "crumpled tissue paper",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "crumpled tissue paper",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "clear plastic wrapper",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "silver and purple wrapper",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "yellow foil wrapper",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "green vegetable scraps",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "cooked food scraps",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "cooked food scraps",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "onion peels",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "onion peels",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      }
+    ],
+    "summary": "This wet waste bin has several food scraps mixed with plastic wrappers, tissue papers, and a cardboard tube. Please move the dry items to the dry waste bin.",
+    "telemetry": {
+      "latencyMs": 15567,
+      "calls": 1,
+      "verification": "skipped",
+      "cropUsed": false,
+      "inputTokens": 2540,
+      "outputTokens": 4492,
+      "estimatedCostUsd": null
+    }
+  },
+  {
+    "file": "Screenshot 2026-12-19 at 1.48.42 PM.png",
+    "declared": "dry",
+    "status": "review",
+    "score": {
+      "itemsCounted": 4,
+      "itemsWrong": 3,
+      "contaminationRate": 0.75,
+      "harmPoints": 6,
+      "score": null,
+      "grade": "R",
+      "worst": 2
+    },
+    "ms": 22025,
+    "items": [
+      {
+        "label": "Used paper tea cups",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "Crushed paper tea cups",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "Paper cup (upside down)",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "unknown",
+        "needsReview": true
+      },
+      {
+        "label": "Paper cups with tea residue",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "Crumpled newspaper",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "Small plastic wrapper",
+        "belongs_to": "dry",
+        "wrong": false,
+        "condition": "unknown",
+        "needsReview": true
+      }
+    ],
+    "summary": "Everything here belongs in dry waste, which is great. Just empty out any leftover tea from the paper cups before tossing them in.",
+    "telemetry": {
+      "latencyMs": 22025,
+      "calls": 2,
+      "verification": "completed",
+      "cropUsed": true,
+      "inputTokens": 6367,
+      "outputTokens": 5824,
+      "estimatedCostUsd": null
+    }
+  },
+  {
+    "file": "images (1).jpeg",
+    "declared": "wet",
+    "status": "clear",
+    "score": {
+      "itemsCounted": 15,
+      "itemsWrong": 0,
+      "contaminationRate": 0,
+      "harmPoints": 0,
+      "score": 100,
+      "grade": "A",
+      "worst": 0
+    },
+    "ms": 11540,
+    "items": [
+      {
+        "label": "banana peel",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "eggshell",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "coffee grounds",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "coffee grounds",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "moldy food scrap",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "vegetable peel",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "vegetable peels",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "yellow vegetable scrap",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "green leaf",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "food scrap",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "vegetable peels",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "vegetable scrap",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "vegetable stalk",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "potato slice",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "carrot piece",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      }
+    ],
+    "summary": "Everything in this bin is organic kitchen waste, so it all belongs in the wet waste bin. Great job segregating!",
+    "telemetry": {
+      "latencyMs": 11540,
+      "calls": 1,
+      "verification": "skipped",
+      "cropUsed": false,
+      "inputTokens": 2562,
+      "outputTokens": 3176,
+      "estimatedCostUsd": null
+    }
+  },
+  {
+    "file": "images.jpeg",
+    "declared": "wet",
+    "status": "review",
+    "score": {
+      "itemsCounted": 8,
+      "itemsWrong": 2,
+      "contaminationRate": 0.25,
+      "harmPoints": 4,
+      "score": null,
+      "grade": "R",
+      "worst": 2
+    },
+    "ms": 27036,
+    "items": [
+      {
+        "label": "banana peel",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "onion peels",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "onion peel",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "potato piece",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "potato slice",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "vegetable stem",
+        "belongs_to": "wet",
+        "wrong": false,
+        "condition": "clean",
+        "needsReview": false
+      },
+      {
+        "label": "plastic wrapper",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "blue and white cup",
+        "belongs_to": "dry",
+        "wrong": true,
+        "condition": "food_soiled",
+        "needsReview": false
+      },
+      {
+        "label": "sanitary pad",
+        "belongs_to": "sanitary",
+        "wrong": true,
+        "condition": "unwrapped",
+        "needsReview": true
+      }
+    ],
+    "summary": "Great job putting kitchen peels and scraps in your wet bin! Please remove the plastic wrapper, blue-and-white cup, and white tissue paper and move them to the dry bin.",
+    "telemetry": {
+      "latencyMs": 27036,
+      "calls": 2,
+      "verification": "completed",
+      "cropUsed": true,
+      "inputTokens": 6259,
+      "outputTokens": 7219,
+      "estimatedCostUsd": null
+    }
+  }
+]

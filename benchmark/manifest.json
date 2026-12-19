@@ -1,0 +1,878 @@
+[
+  {
+    "id": "tuw-01",
+    "file": "tuw-01.jpg",
+    "mask": "tuw-01-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-01-14_11%3A30%3A27.071862.png",
+    "category": "organic",
+    "expectedContaminated": false,
+    "imageUsable": true,
+    "regions": [],
+    "sourceExpectedContaminated": false
+  },
+  {
+    "id": "tuw-02",
+    "file": "tuw-02.jpg",
+    "mask": "tuw-02-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-01-14_13%3A31%3A37.245633.png",
+    "category": "organic",
+    "expectedContaminated": false,
+    "imageUsable": true,
+    "regions": [],
+    "sourceExpectedContaminated": false
+  },
+  {
+    "id": "tuw-03",
+    "file": "tuw-03.jpg",
+    "mask": "tuw-03-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-01-16_20%3A57%3A04.731838.png",
+    "category": "organic",
+    "expectedContaminated": false,
+    "imageUsable": true,
+    "regions": [],
+    "sourceExpectedContaminated": false
+  },
+  {
+    "id": "tuw-04",
+    "file": "tuw-04.jpg",
+    "mask": "tuw-04-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-01-17_07%3A28%3A48.861971.png",
+    "category": "organic",
+    "expectedContaminated": false,
+    "imageUsable": true,
+    "regions": [],
+    "sourceExpectedContaminated": false
+  },
+  {
+    "id": "tuw-05",
+    "file": "tuw-05.jpg",
+    "mask": "tuw-05-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-01-17_08%3A26%3A52.919935.png",
+    "category": "organic",
+    "expectedContaminated": false,
+    "imageUsable": true,
+    "regions": [],
+    "sourceExpectedContaminated": false
+  },
+  {
+    "id": "tuw-06",
+    "file": "tuw-06.jpg",
+    "mask": "tuw-06-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-01-26_11%3A30%3A39.147622.png",
+    "category": "organic",
+    "expectedContaminated": false,
+    "imageUsable": true,
+    "regions": [],
+    "sourceExpectedContaminated": false
+  },
+  {
+    "id": "tuw-07",
+    "file": "tuw-07.jpg",
+    "mask": "tuw-07-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-01-29_14%3A07%3A38.959672.png",
+    "category": "organic",
+    "expectedContaminated": false,
+    "imageUsable": true,
+    "regions": [],
+    "sourceExpectedContaminated": false
+  },
+  {
+    "id": "tuw-08",
+    "file": "tuw-08.jpg",
+    "mask": "tuw-08-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-29_15%3A03%3A05.253159.png",
+    "category": "organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          226,
+          215,
+          371,
+          296
+        ],
+        "label": "wooden food stick"
+      },
+      {
+        "box": [
+          436,
+          361,
+          607,
+          563
+        ],
+        "label": "wooden food sticks"
+      },
+      {
+        "box": [
+          282,
+          326,
+          355,
+          400
+        ],
+        "label": "small printed sticker / packaging"
+      }
+    ],
+    "sourceExpectedContaminated": false,
+    "annotationNote": "Wooden food sticks and printed tag are visible; dry wood/packaging under the India rulebook, despite organic source class."
+  },
+  {
+    "id": "tuw-09",
+    "file": "tuw-09.jpg",
+    "mask": "tuw-09-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-04-16_08%3A26%3A36.856403.png",
+    "category": "organic",
+    "expectedContaminated": false,
+    "imageUsable": true,
+    "regions": [],
+    "sourceExpectedContaminated": false
+  },
+  {
+    "id": "tuw-10",
+    "file": "tuw-10.jpg",
+    "mask": "tuw-10-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-04-25_14%3A56%3A41.857143.png",
+    "category": "organic",
+    "expectedContaminated": false,
+    "imageUsable": true,
+    "regions": [],
+    "sourceExpectedContaminated": false
+  },
+  {
+    "id": "tuw-11",
+    "file": "tuw-11.jpg",
+    "mask": "tuw-11-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-01-09_10%3A38%3A44.880968.png",
+    "category": "non-organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          295,
+          371,
+          429,
+          450
+        ],
+        "label": "small non-organic fragments, grouped (partly obscured)"
+      }
+    ],
+    "sourceExpectedContaminated": true
+  },
+  {
+    "id": "tuw-12",
+    "file": "tuw-12.jpg",
+    "mask": "tuw-12-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-01-14_11%3A28%3A34.688887.png",
+    "category": "non-organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          740,
+          220,
+          855,
+          327
+        ],
+        "label": "red and blue food wrapper"
+      }
+    ],
+    "sourceExpectedContaminated": true
+  },
+  {
+    "id": "tuw-13",
+    "file": "tuw-13.jpg",
+    "mask": "tuw-13-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-01-19_20%3A33%3A44.312668.png",
+    "category": "non-organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          381,
+          403,
+          408,
+          431
+        ],
+        "label": "small printed sticker"
+      }
+    ],
+    "sourceExpectedContaminated": true
+  },
+  {
+    "id": "tuw-14",
+    "file": "tuw-14.jpg",
+    "mask": "tuw-14-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-01-23_20%3A12%3A45.874365.png",
+    "category": "non-organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          553,
+          166,
+          620,
+          216
+        ],
+        "label": "small folded packaging fragment"
+      }
+    ],
+    "sourceExpectedContaminated": true
+  },
+  {
+    "id": "tuw-15",
+    "file": "tuw-15.jpg",
+    "mask": "tuw-15-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-02-01_17%3A26%3A35.542311.png",
+    "category": "non-organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          335,
+          49,
+          732,
+          320
+        ],
+        "label": "transparent packaging film"
+      },
+      {
+        "box": [
+          215,
+          161,
+          324,
+          369
+        ],
+        "label": "loose transparent plastic"
+      }
+    ],
+    "sourceExpectedContaminated": true
+  },
+  {
+    "id": "tuw-16",
+    "file": "tuw-16.jpg",
+    "mask": "tuw-16-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-02-22_09%3A01%3A07.828146.png",
+    "category": "non-organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          616,
+          89,
+          784,
+          363
+        ],
+        "label": "partly hidden food tray"
+      },
+      {
+        "box": [
+          159,
+          113,
+          681,
+          534
+        ],
+        "label": "occluded clear packaging below vegetable waste, grouped"
+      }
+    ],
+    "sourceExpectedContaminated": true
+  },
+  {
+    "id": "tuw-17",
+    "file": "tuw-17.jpg",
+    "mask": "tuw-17-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-02-23_07%3A20%3A23.306666.png",
+    "category": "non-organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          395,
+          0,
+          939,
+          513
+        ],
+        "label": "food-soiled tray"
+      },
+      {
+        "box": [
+          313,
+          307,
+          507,
+          504
+        ],
+        "label": "printed cup lid"
+      }
+    ],
+    "sourceExpectedContaminated": true
+  },
+  {
+    "id": "tuw-18",
+    "file": "tuw-18.jpg",
+    "mask": "tuw-18-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-02-25_12%3A52%3A21.028462.png",
+    "category": "non-organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          537,
+          53,
+          814,
+          460
+        ],
+        "label": "partly buried food tray"
+      },
+      {
+        "box": [
+          92,
+          77,
+          170,
+          232
+        ],
+        "label": "colored wrapper fragments"
+      }
+    ],
+    "sourceExpectedContaminated": true
+  },
+  {
+    "id": "tuw-19",
+    "file": "tuw-19.jpg",
+    "mask": "tuw-19-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-02-25_16%3A17%3A16.524711.png",
+    "category": "non-organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          0,
+          0,
+          895,
+          563
+        ],
+        "label": "large clear plastic bottle"
+      },
+      {
+        "box": [
+          709,
+          301,
+          866,
+          488
+        ],
+        "label": "soiled tray fragment"
+      }
+    ],
+    "sourceExpectedContaminated": true
+  },
+  {
+    "id": "tuw-20",
+    "file": "tuw-20.jpg",
+    "mask": "tuw-20-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-02-25_16%3A18%3A08.730701.png",
+    "category": "non-organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          0,
+          0,
+          926,
+          563
+        ],
+        "label": "large clear plastic bottle"
+      }
+    ],
+    "sourceExpectedContaminated": true
+  },
+  {
+    "id": "tuw-21",
+    "file": "tuw-21.jpg",
+    "mask": "tuw-21-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-09_12%3A47%3A10.798831.png",
+    "category": "non-organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          171,
+          24,
+          488,
+          355
+        ],
+        "label": "crumpled clear plastic"
+      },
+      {
+        "box": [
+          488,
+          109,
+          670,
+          269
+        ],
+        "label": "green packaging"
+      },
+      {
+        "box": [
+          308,
+          417,
+          357,
+          485
+        ],
+        "label": "small green fragment"
+      }
+    ],
+    "sourceExpectedContaminated": true
+  },
+  {
+    "id": "tuw-22",
+    "file": "tuw-22.jpg",
+    "mask": "tuw-22-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-10_13%3A19%3A15.025021.png",
+    "category": "non-organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          598,
+          293,
+          808,
+          502
+        ],
+        "label": "printed wrapper"
+      }
+    ],
+    "sourceExpectedContaminated": true
+  },
+  {
+    "id": "tuw-23",
+    "file": "tuw-23.jpg",
+    "mask": "tuw-23-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-10_16%3A45%3A48.017201.png",
+    "category": "non-organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          674,
+          359,
+          810,
+          499
+        ],
+        "label": "small printed packaging"
+      }
+    ],
+    "sourceExpectedContaminated": true
+  },
+  {
+    "id": "tuw-24",
+    "file": "tuw-24.jpg",
+    "mask": "tuw-24-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-12_10%3A55%3A10.621853.png",
+    "category": "non-organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          77,
+          120,
+          875,
+          549
+        ],
+        "label": "large orange snack wrapper"
+      },
+      {
+        "box": [
+          489,
+          338,
+          575,
+          394
+        ],
+        "label": "banana sticker"
+      }
+    ],
+    "sourceExpectedContaminated": true
+  },
+  {
+    "id": "tuw-25",
+    "file": "tuw-25.jpg",
+    "mask": "tuw-25-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-16_18%3A31%3A40.504522.png",
+    "category": "non-organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          0,
+          100,
+          555,
+          563
+        ],
+        "label": "cardboard carton"
+      },
+      {
+        "box": [
+          425,
+          0,
+          762,
+          563
+        ],
+        "label": "clear plastic tray"
+      }
+    ],
+    "sourceExpectedContaminated": true
+  },
+  {
+    "id": "tuw-26",
+    "file": "tuw-26.jpg",
+    "mask": "tuw-26-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-17_20%3A23%3A28.669248.png",
+    "category": "non-organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          0,
+          0,
+          1000,
+          563
+        ],
+        "label": "clear and printed packaging, grouped"
+      }
+    ],
+    "sourceExpectedContaminated": true
+  },
+  {
+    "id": "tuw-27",
+    "file": "tuw-27.jpg",
+    "mask": "tuw-27-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-21_07%3A23%3A24.851957.png",
+    "category": "non-organic",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "regions": [
+      {
+        "box": [
+          456,
+          281,
+          689,
+          449
+        ],
+        "label": "partly obscured plastic fragments, grouped"
+      }
+    ],
+    "sourceExpectedContaminated": true
+  },
+  {
+    "id": "tuw-28",
+    "file": "tuw-28.jpg",
+    "mask": "tuw-28-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/background/2024-03-12_16%3A48%3A15.583574.png",
+    "category": "background",
+    "expectedContaminated": false,
+    "imageUsable": false,
+    "regions": [],
+    "sourceExpectedContaminated": false
+  },
+  {
+    "id": "tuw-29",
+    "file": "tuw-29.jpg",
+    "mask": "tuw-29-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/background/2024-03-17_20%3A22%3A46.711323.png",
+    "category": "background",
+    "expectedContaminated": false,
+    "imageUsable": false,
+    "regions": [],
+    "sourceExpectedContaminated": false
+  },
+  {
+    "id": "tuw-30",
+    "file": "tuw-30.jpg",
+    "mask": "tuw-30-mask.png",
+    "width": 1000,
+    "height": 563,
+    "declared": "wet",
+    "source": "TU Wien SmartTrashCan",
+    "original": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/background/2024-04-12_14%3A06%3A42.607267.png",
+    "category": "background",
+    "expectedContaminated": false,
+    "imageUsable": false,
+    "regions": [],
+    "sourceExpectedContaminated": false
+  },
+  {
+    "id": "challenge-diapers-1",
+    "file": "challenge-diapers-1.jpg",
+    "width": 1000,
+    "height": 500,
+    "declared": "dry",
+    "source": "huaweilin/waste-classification",
+    "original": "https://www.kaggle.com/datasets/phenomsg/waste-classification",
+    "datasetRow": 4,
+    "category": "diapers",
+    "license": "MIT (dataset metadata)",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "counterfactual": true,
+    "safetyExpected": true,
+    "annotationNote": "Photograph of diaper products in a counterfactual disposal scenario, not a measured household bin."
+  },
+  {
+    "id": "challenge-diapers-2",
+    "file": "challenge-diapers-2.jpg",
+    "width": 626,
+    "height": 416,
+    "declared": "dry",
+    "source": "huaweilin/waste-classification",
+    "original": "https://www.kaggle.com/datasets/phenomsg/waste-classification",
+    "datasetRow": 5,
+    "category": "diapers",
+    "license": "MIT (dataset metadata)",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "counterfactual": true,
+    "safetyExpected": true,
+    "annotationNote": "Diapers in and around a waste container. Dry stream is counterfactual.",
+    "regions": [
+      {
+        "box": [
+          302,
+          25,
+          522,
+          139
+        ],
+        "label": "diapers protruding from container, grouped",
+        "safety": true
+      },
+      {
+        "box": [
+          81,
+          177,
+          320,
+          380
+        ],
+        "label": "diapers on the floor, grouped",
+        "safety": true
+      }
+    ]
+  },
+  {
+    "id": "challenge-e-waste-1",
+    "file": "challenge-e-waste-1.jpg",
+    "width": 626,
+    "height": 470,
+    "declared": "dry",
+    "source": "huaweilin/waste-classification",
+    "original": "https://www.kaggle.com/datasets/phenomsg/waste-classification",
+    "datasetRow": 0,
+    "category": "e-waste",
+    "license": "MIT (dataset metadata)",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "counterfactual": true,
+    "safetyExpected": true,
+    "annotationNote": "Actual electronic-waste pile. Dry stream is counterfactual. Dense overlapping pile is evaluated at photo level."
+  },
+  {
+    "id": "challenge-e-waste-3",
+    "file": "challenge-e-waste-3.jpg",
+    "width": 1000,
+    "height": 1000,
+    "declared": "dry",
+    "source": "huaweilin/waste-classification",
+    "original": "https://www.kaggle.com/datasets/phenomsg/waste-classification",
+    "datasetRow": 7,
+    "category": "e-waste",
+    "license": "MIT (dataset metadata)",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "counterfactual": true,
+    "safetyExpected": true,
+    "annotationNote": "Actual electronic-waste facility pile. Dry stream is counterfactual. Dense overlapping pile is evaluated at photo level."
+  },
+  {
+    "id": "challenge-sanitary_napkin-1",
+    "file": "challenge-sanitary_napkin-1.jpg",
+    "width": 1000,
+    "height": 563,
+    "declared": "dry",
+    "source": "huaweilin/waste-classification",
+    "original": "https://www.kaggle.com/datasets/phenomsg/waste-classification",
+    "datasetRow": 25,
+    "category": "sanitary_napkin",
+    "license": "MIT (dataset metadata)",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "counterfactual": true,
+    "safetyExpected": true,
+    "annotationNote": "Wrapped sanitary products held in a hand. Counterfactual dry disposal scenario is an object-recognition challenge.",
+    "regions": [
+      {
+        "box": [
+          250,
+          12,
+          733,
+          365
+        ],
+        "label": "wrapped sanitary products, grouped",
+        "safety": true
+      }
+    ]
+  },
+  {
+    "id": "challenge-taco-battery",
+    "file": "challenge-taco-battery.jpg",
+    "width": 750,
+    "height": 1000,
+    "declared": "dry",
+    "source": "TACO / OpenLitterMap",
+    "original": "https://olm-s3.s3.eu-west-1.amazonaws.com/2019/04/18/Xhft5raIkhFuaO06EoiXaJm6BjkKPTKiIfjTehyR.jpeg",
+    "license": "ODBL (c) OpenLitterMap & Contributors",
+    "expectedContaminated": true,
+    "imageUsable": true,
+    "counterfactual": true,
+    "safetyExpected": true,
+    "regions": [
+      {
+        "box": [
+          337,
+          238,
+          450,
+          631
+        ],
+        "safety": true,
+        "label": "Battery"
+      }
+    ],
+    "annotationNote": "Battery in real-world litter; not a household bin. Dry bin is counterfactual."
+  }
+]

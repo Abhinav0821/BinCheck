@@ -1,0 +1,110 @@
+[
+ {
+  "id": "safety-batteries-1945",
+  "file": "batteries-1945.jpg",
+  "datasetRow": 1945,
+  "subclass": "batteries",
+  "width": 1000,
+  "height": 731,
+  "declared": "dry",
+  "expectedContaminated": true,
+  "safetyExpected": true,
+  "source": "huaweilin/waste-classification (PhenomSG, MIT per metadata; some images carry stock watermarks: local evaluation only)"
+ },
+ {
+  "id": "safety-batteries-555",
+  "file": "batteries-555.jpg",
+  "datasetRow": 555,
+  "subclass": "batteries",
+  "width": 1000,
+  "height": 562,
+  "declared": "dry",
+  "expectedContaminated": true,
+  "safetyExpected": true,
+  "source": "huaweilin/waste-classification (PhenomSG, MIT per metadata; some images carry stock watermarks: local evaluation only)"
+ },
+ {
+  "id": "safety-diapers-1130",
+  "file": "diapers-1130.jpg",
+  "datasetRow": 1130,
+  "subclass": "diapers",
+  "width": 1000,
+  "height": 722,
+  "declared": "dry",
+  "expectedContaminated": true,
+  "safetyExpected": true,
+  "source": "huaweilin/waste-classification (PhenomSG, MIT per metadata; some images carry stock watermarks: local evaluation only)"
+ },
+ {
+  "id": "safety-diapers-552",
+  "file": "diapers-552.jpg",
+  "datasetRow": 552,
+  "subclass": "diapers",
+  "width": 1000,
+  "height": 723,
+  "declared": "dry",
+  "expectedContaminated": true,
+  "safetyExpected": true,
+  "source": "huaweilin/waste-classification (PhenomSG, MIT per metadata; some images carry stock watermarks: local evaluation only)"
+ },
+ {
+  "id": "safety-diapers-432",
+  "file": "diapers-432.jpg",
+  "datasetRow": 432,
+  "subclass": "diapers",
+  "width": 800,
+  "height": 533,
+  "declared": "dry",
+  "expectedContaminated": true,
+  "safetyExpected": true,
+  "source": "huaweilin/waste-classification (PhenomSG, MIT per metadata; some images carry stock watermarks: local evaluation only)"
+ },
+ {
+  "id": "safety-sanitary_napkin-812",
+  "file": "sanitary_napkin-812.jpg",
+  "datasetRow": 812,
+  "subclass": "sanitary_napkin",
+  "width": 1000,
+  "height": 428,
+  "declared": "dry",
+  "expectedContaminated": true,
+  "safetyExpected": true,
+  "source": "huaweilin/waste-classification (PhenomSG, MIT per metadata; some images carry stock watermarks: local evaluation only)"
+ },
+ {
+  "id": "safety-e-waste-272",
+  "file": "e-waste-272.jpg",
+  "datasetRow": 272,
+  "subclass": "e-waste",
+  "width": 1000,
+  "height": 750,
+  "declared": "dry",
+  "expectedContaminated": true,
+  "safetyExpected": true,
+  "source": "huaweilin/waste-classification (PhenomSG, MIT per metadata; some images carry stock watermarks: local evaluation only)"
+ },
+ {
+  "id": "safety-e-waste-209",
+  "file": "e-waste-209.jpg",
+  "datasetRow": 209,
+  "subclass": "e-waste",
+  "width": 1000,
+  "height": 1000,
+  "declared": "dry",
+  "expectedContaminated": true,
+  "safetyExpected": true,
+  "source": "huaweilin/waste-classification (PhenomSG, MIT per metadata; some images carry stock watermarks: local evaluation only)"
+ },
+ {
+  "id": "safety-paints-1541",
+  "file": "paints-1541.jpg",
+  "datasetRow": 1541,
+  "subclass": "paints",
+  "width": 300,
+  "height": 300,
+  "declared": "dry",
+  "expectedContaminated": true,
+  "safetyExpected": true,
+  "source": "huaweilin/waste-classification (PhenomSG, MIT per metadata; some images carry stock watermarks: local evaluation only)"
+ }
+]
