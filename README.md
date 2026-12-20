@@ -124,21 +124,13 @@ A subsequent 51/20/24-photo auxiliary MobileNetV3 experiment improved test AUROC
 
 The existing review records support gathering real training data. A future tuning study should independently label visible objects, confirm bounding boxes and condition attributes, split data by housing society, train only on the training split, select using a separate validation set, and compare on an untouched test set for safety recall, precision, cost, latency and coverage. Release a tuned model only if it improves these metrics under the intended real collection workflow.
 
-## Tests and demo
+## Tests
 
 ```bash
 npm test
 npm run lint
 npm run build
 ```
-
-### Suggested 2–3 minute demo video
-
-- 0:00–0:25 — explain contamination at source and the 25-of-200 inspection constraint.
-- 0:25–0:55 — show the building map, risk-based and random slots, walking order, and batch capture.
-- 0:55–1:35 — inspect a real public benchmark photo, show the annotated result and correct an uncertain item. Record a verified correction using the collector interface; label the scenario as a demonstration.
-- 1:35–2:10 — show the resident feedback link, explicit notice confirmation, verified corrections and the society/tower/flat reports.
-- 2:10–2:40 — show the held-out model comparison and the equal-budget policy simulation. Identify the sample data and explain the planned field pilot.
 
 ## What's next
 
